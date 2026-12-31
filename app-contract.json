@@ -1,0 +1,172 @@
+{
+  "app_id": "tifalab-container-engine",
+  "app_name": "TifaLAB Container Engine",
+  "app_title": "TifaLAB Container Engine",
+  "app_slug": "tifalab-container-engine",
+  "version": "v_1.0_007",
+  "author": "TifaLAB",
+  "description": "Desktop container engine with namespaces, resource quotas, dedicated vaults, and native OS isolation.",
+  "company": "TifaLAB",
+  "executable": "TifaLAB_Container_Engine.exe",
+  "server": {
+    "default_host": "127.0.0.1",
+    "default_port": 0,
+    "default_mode": "desktop",
+    "allowed_modes": [
+      "desktop",
+      "web",
+      "headless"
+    ]
+  },
+  "storage": {
+    "parent_dir_name": "TifaLAB",
+    "data_dir_name": "TifaLAB_Container_Engine",
+    "default_paths": {
+      "config": "config",
+      "data": "data",
+      "logs": "logs"
+    }
+  },
+  "packaging": {
+    "mode": "portable",
+    "portable": {
+      "enabled": true,
+      "layout": "onedir",
+      "wrapped_dir": "app",
+      "use_browse_io": true,
+      "side_by_side_dirs": [
+        "app/config",
+        "app/data",
+        "app/logs"
+      ],
+      "marker_file": ".portable",
+      "require_admin": false,
+      "isolate_runtime": true,
+      "macos_user_pkg": true,
+      "entry_script": "portable_entry.py",
+      "extra_datas": [
+        [
+          "tifalab_container_engine/desktop/templates",
+          "tifalab_container_engine/desktop/templates"
+        ],
+        [
+          "tifalab_container_engine/desktop/static",
+          "tifalab_container_engine/desktop/static"
+        ],
+        [
+          "contracts",
+          "contracts"
+        ]
+      ],
+      "collect_submodules": [
+        "tifalab_container_engine"
+      ],
+      "collect_data": [
+        "webview"
+      ],
+      "hidden_imports": [
+        "webview",
+        "pefile",
+        "psutil",
+        "cryptography",
+        "sqlite3",
+        "tkinter",
+        "tkinter.filedialog"
+      ],
+      "hidden_imports_by_platform": {
+        "windows": [
+          "webview.platforms.edgechromium",
+          "clr",
+          "pythonnet",
+          "win32security",
+          "win32process",
+          "win32api",
+          "win32con"
+        ],
+        "linux": [
+          "webview.platforms.gtk"
+        ],
+        "macos": [
+          "webview.platforms.cocoa"
+        ]
+      },
+      "keep_modules": [
+        "sqlite3",
+        "tkinter",
+        "_tkinter",
+        "psutil"
+      ],
+      "exclude_modules": [
+        "mcp",
+        "fastmcp",
+        "webview.platforms.android"
+      ],
+      "exclude_modules_by_platform": {
+        "windows": [
+          "webview.platforms.cocoa",
+          "webview.platforms.gtk",
+          "webview.platforms.qt"
+        ],
+        "linux": [
+          "webview.platforms.edgechromium",
+          "webview.platforms.winforms",
+          "webview.platforms.cocoa",
+          "win32security",
+          "win32process",
+          "win32api",
+          "win32con",
+          "clr",
+          "pythonnet"
+        ],
+        "macos": [
+          "webview.platforms.edgechromium",
+          "webview.platforms.winforms",
+          "webview.platforms.gtk",
+          "win32security",
+          "win32process",
+          "win32api",
+          "win32con",
+          "clr",
+          "pythonnet"
+        ]
+      }
+    }
+  },
+  "window": {
+    "title": "TifaLAB Container Engine",
+    "width": 1320,
+    "height": 840,
+    "min_width": 960,
+    "min_height": 620,
+    "resizable": true,
+    "fullscreen": false,
+    "background_color": "#0f141b",
+    "dark_mode": true
+  },
+  "icons": {
+    "root_dir": "icons",
+    "app_ico": "icons/app.ico",
+    "taskbar_ico": "icons/taskbar.ico",
+    "logo_png": "icons/icon.png",
+    "tray_ico": "icons/tray.ico"
+  },
+  "updates": {
+    "enabled": false
+  },
+  "diagnostics": {
+    "enabled": false
+  },
+  "installation": {
+    "product_name": "TifaLAB Container Engine",
+    "wizard_title": "TifaLAB Container Engine Setup",
+    "create_desktop_shortcut": true,
+    "create_start_menu_shortcut": true,
+    "features": [
+      "Namespace-scoped container isolation with dedicated host vaults",
+      "Per-container RAM, CPU affinity/rate, and disk quota enforcement",
+      "Image builder for local folders, executables, remote zips, and ready-made images",
+      "Intra-namespace container networks with strict cross-namespace isolation",
+      "Zero-admin standalone portable distribution (PyInstaller + native launcher stub)"
+    ]
+  }
+}

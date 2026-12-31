@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/broker-ipc.schema.json",
+  "title": "TifaLAB Host Hardware & Capability Broker IPC Contract",
+  "description": "Typed authenticated message schema sent over per-container named pipe (Windows) or loopback/vsock between a container shim/stub and the trusted Host Approval Popup.",
+  "type": "object",
+  "required": ["schema_version", "message_type", "container_id", "nonce"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "message_type": { "enum": ["hw_request", "hw_response", "batch_prompt", "batch_decision", "kill_signal"] },
+    "container_id": { "type": "string" },
+    "nonce": { "type": "string", "minLength": 16 },
+    "pid": { "type": "integer", "minimum": 1 },
+    "process_name": { "type": "string" },
+    "category": {
+      "enum": [
+        "system_identity",
+        "cpu_memory",
+        "storage_volumes",
+        "network_location",
+        "gpu_display",
+        "peripherals_usb",
+        "privacy_capture"
+      ]
+    },
+    "api_name": { "type": "string" },
+    "detail": { "type": "string" },
+    "risk_level": { "enum": ["low", "medium", "high", "critical"] },
+    "decision": {
+      "enum": ["allow_virtual", "allow_real_once", "allow_real_remember", "deny", "kill_quarantine"]
+    },
+    "payload": { "type": "object" },
+    "timestamp_utc": { "type": "string" }
+  }
+}

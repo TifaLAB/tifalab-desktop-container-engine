@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/namespace.schema.json",
+  "title": "TifaLAB Container Engine Namespace Policy (namespace.json)",
+  "description": "Defines an isolated group boundary for containers, shared intra-namespace volumes, dedicated Vault/WAL storage, OS AppContainer/NTFS DENY ACLs, network/loopback zone, MCP Mesh scope, and RAM/process/disk quotas.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "trust_class",
+    "os_principal",
+    "shared_volumes",
+    "network_zone",
+    "mcp_policy",
+    "resource_quota",
+    "cross_ns_bridges"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,40}$" },
+    "display_name": { "type": "string", "minLength": 1 },
+    "badge_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "trust_class": {
+      "enum": ["first-party-signed", "third-party-verified", "ai-agent", "untrusted"]
+    },
+    "require_ed25519_signature": { "type": "boolean" },
+    "os_principal": {
+      "type": "object",
+      "required": ["windows_appcontainer_prefix", "integrity_level", "deny_other_namespaces"],
+      "properties": {
+        "windows_appcontainer_prefix": { "type": "string", "minLength": 1 },
+        "integrity_level": { "enum": ["Low", "AppContainer", "VM"] },
+        "deny_other_namespaces": { "type": "boolean" }
+      }
+    },
+    "shared_volumes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "mode", "host_rel"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,40}$" },
+          "mode": { "enum": ["ro", "rw"] },
+          "host_rel": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "network_zone": {
+      "type": "object",
+      "required": ["mode", "block_rfc1918", "allow_loopback_intra_ns_only"],
+      "properties": {
+        "mode": { "enum": ["internal-mesh", "deny-all", "controlled-http", "vm-disabled"] },
+        "block_rfc1918": { "type": "boolean" },
+        "allow_loopback_intra_ns_only": { "type": "boolean" },
+        "egress_allowlist": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "mcp_policy": {
+      "type": "object",
+      "required": ["allow_intra_ns", "allow_cross_ns_inbound", "allow_cross_ns_outbound"],
+      "properties": {
+        "allow_intra_ns": { "type": "boolean" },
+        "allow_cross_ns_inbound": { "type": "boolean" },
+        "allow_cross_ns_outbound": { "type": "boolean" },
+        "allowed_intra_ns_mcp": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "resource_quota": {
+      "type": "object",
+      "required": ["max_total_ram_mb", "max_concurrent_heavy_slots", "max_active_procs", "max_disk_mb"],
+      "properties": {
+        "max_total_ram_mb": { "type": "integer", "minimum": 64, "maximum": 32768 },
+        "max_concurrent_heavy_slots": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "max_active_procs": { "type": "integer", "minimum": 4, "maximum": 512 },
+        "max_disk_mb": { "type": "integer", "minimum": 64, "maximum": 262144 }
+      }
+    },
+    "cross_ns_bridges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_ns", "target_ns", "direction", "requires_confirmation"],
+        "properties": {
+          "source_ns": { "type": "string" },
+          "target_ns": { "type": "string" },
+          "direction": { "const": "one-way-copy" },
+          "requires_confirmation": { "const": true }
+        }
+      }
+    }
+  }
+}

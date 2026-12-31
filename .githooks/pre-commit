@@ -1,0 +1,4 @@
+#!/bin/sh
+# Pre-commit guard: blocks committing internal docs, private paths, lock files, or secrets.
+# Enable locally with: git config core.hooksPath .githooks
+python scripts/check_public_boundary.py --staged

@@ -1,0 +1,9 @@
+# Cargo package manifest for the zero-dependency TifaLAB Universal Desktop Container Rust reference.
+[package]  # Begin package metadata section read by Cargo.
+name = "tifalab-universal-container-ref"  # Crate name published or built locally with Cargo.
+version = "1.0.0"  # Semantic version matching the v1.0 architecture specification.
+edition = "2021"  # Use Rust 2021 edition for modern ergonomics and stable standard library behavior.
+description = "Line-by-line commented zero-dependency Rust reference for TifaLAB Universal Desktop Container."  # Summary.
+license-file = "../../LICENSE"  # PolyForm Noncommercial 1.0.0 (commercial/enterprise use requires written contract).
+
+[dependencies]  # Keep dependencies intentionally empty so enterprises can audit and compile 100% offline!

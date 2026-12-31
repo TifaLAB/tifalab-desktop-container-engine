@@ -1,0 +1,24 @@
+# Changelog
+
+All notable public changes to **TifaLAB Desktop Container Engine** are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and release versions follow Semantic Versioning.
+
+## [v1.0.7] — 2026-12-31 (`v_1.0_007`)
+
+### Summary
+Clean standalone public baseline released under **PolyForm Noncommercial License 1.0.0** (`LICENSE`) for private, personal, and noncommercial use, with commercial and enterprise deployment governed by written contract (`LICENSE-COMMERCIAL.md`).
+
+### Included Capabilities
+- **Desktop manager and API:** Loopback-only (`127.0.0.1`) token-authenticated Flask/PyWebView manager with 5 themes (`Dark`, `Light`, `Indigo`, `Sepia`, `Emerald`).
+- **Container Studio and Mesh Map:** `container_studio.py`, `engine_desktop_meshmap.js`, `engine_desktop_studio.js`, hash-ID namespaces, intra-namespace peer networks, NTFS hardlink deduplication, safe workspace push/diff helpers, and `INV-01`–`INV-10` containment probes.
+- **Image creation and supply-chain verification:** Folder, executable, and HTTPS archive builders with `_SafeRedirectHandler` pre-connect redirect validation, URL query-parameter stripping, static PE inspection, SBOM generation, and Ed25519 signature verification.
+- **Windows containment, storage, and bridges:** Job Objects, `Low-IL` write containment, per-app stub launchers, `AppContainer`/`CreateDesktopW` helpers, `cas-vault-v1` storage with one-way SHA-256 cross-namespace bridging, encrypted `.tflbak` backups, offline licensing, coalesced hardware approval broker, and namespace-scoped MCP Mesh router.
+- **Tier 2 VM and Linux OCI spec generation:** Hardened Windows Sandbox (`.wsb`), QEMU-WHPX, and rootless Linux OCI `config.json` generators.
+- **Standalone packaging:** Zero-shared-library, zero-hardcoded-path `build_portable.bat`, `in_container_build.bat`, `build.sh`, `build_portable_linux.sh`, and `build_portable_mac.sh`.
+- **Documentation and community standards:** Organized Markdown and `.docx` documentation, sanitized `v_1.0_007` Mesh Map screenshots, 9 `.drawio` / `.drawio.svg` diagram pairs, 26-dimension Docker comparison with historical context and market positioning, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, GitHub issue/PR templates, and CI workflows (`Public Boundary Guard` and `Tests and Build Checks`).
+- **Cross-platform sandbox adapters:** Added `sandbox_adapters.py` implementing `WindowsSandboxAdapter`, `LinuxSandboxAdapter` (`crun`/`runc` OCI with Python 3 seccomp allowlist, `bubblewrap` Wayland-only, POSIX `rlimit`, `nftables`, QEMU-KVM), and `MacOSSandboxAdapter` (Seatbelt `sandbox-exec` SBPL profiles with injection escaping, POSIX `rlimit`, `pf` anchors, `IOPlatformUUID`, QEMU-HVF), plus `sandbox-plan` CLI, macOS SSD detection, `generate_tier2_plan()`, `tests/test_cross_platform_adapters.py`, and 3-OS GitHub Actions CI matrix (`windows-latest`, `ubuntu-latest`, `macos-latest`).
+- **Flagship native policy & Hardware Broker IPC:** Added `security.isolation_mode` (`standard`, `low-il`, `appcontainer`, `auto`), wired Windows `Low-IL` (`S-1-16-4096`) + `set_dir_low_il()` + Job Objects into `spawn_native_isolated()` and `engine.py` `start_app()`, added `canary-check` live self-test CLI across Windows/Linux/macOS, added `GET /ipc/hw-profile`, `HardwareBrokerClient`, per-container `enable_hw_broker` auto-wiring in `start_app()`, `hw-hook-status` CLI, `tests/test_flagship_isolation_and_broker.py`, and adopted the flagship identity in `README.md`.
+- **Secrets Vault, Peer Proxy & Sleep-to-Zero stacks (`#3`):** Added `secrets_vault.py` (Windows DPAPI, Linux `secret-tool`, macOS Keychain, `0o600` AES-256-GCM fallback, scoped leases/TTL/revocation, `redact_secrets()`), `peer_proxy.py` (in-process loopback proxy with cross-NS denial, SSRF blocking, per-route 256-bit token auth stripped upstream, rate limiting, `wake_callback`, JSONL audit), `stack_manager.py` (declarative `stack.json` validation, diff, `eager`/`on-demand`/`wake-on-peer`, idle reaping), and CLI commands `secrets-put`, `secrets-list`, `secrets-revoke`, `stack-validate`, and `stack-diff`.
+- **Cross-OS static binary scanner & Tier 2 VM supervisor (`#4`):** Extended `preflight_probe.py` `scan_installer_risk()` with pure-Python Linux `ELF` (`.ko`/`.ko.xz`/`.ko.zst`) and macOS `Mach-O` / `FAT` universal (`.kext`, `LC_CODE_SIGNATURE`, Java `.class` disambiguation) inspection, added fail-closed `Tier2VMSupervisor` in `tier2_vm.py` with `vms.json` tracking and JSONL audit plus `tier2-status` CLI, and added `tests/test_orchestration_and_scanners.py`.
+- **Verification:** `60` automated unit tests (`58` passed + `2` POSIX-only skipped on Windows), live Windows DPAPI and `canary-check` passed (`S-1-16-4096` write block confirmed), `Tier2VMSupervisor` verified with mock runner, and clean public-boundary check.

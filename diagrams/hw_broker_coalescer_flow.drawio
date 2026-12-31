@@ -1,0 +1,76 @@
+<mxfile host="tifalab-drawio-mcps-lib" modified="2026-12-29T15:48:04.000Z" agent="TifaLAB Draw.io MCP" version="1.0.0" type="device" compressed="false">
+  <diagram id="pg_bbf3f3a7" name="Flowchart">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="682" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n3" value="Isolated Container App" style="swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="92.0" width="270.0" height="510.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="app_burst" value="App Queries HWID / MAC / Disk / Mic (Burst of 20+ calls)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n3">
+          <mxGeometry x="20.0" y="52.0" width="230.0" height="53.5" as="geometry"/>
+        </mxCell>
+        <mxCell id="ret_result" value="Return Virtual Profile, Real Value, or Access Denied" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n3">
+          <mxGeometry x="20.0" y="159.5" width="230.0" height="54.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="Trusted Broker Plane" style="swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320.0" y="92.0" width="270.0" height="510.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="ipc_auth" value="Verify Named-Pipe / Loopback Token (Fail-Closed 401)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n6">
+          <mxGeometry x="20.0" y="52.0" width="230.0" height="56.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="grant_chk" value="Existing Grant?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n6">
+          <mxGeometry x="60.0" y="162.0" width="150.0" height="84.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="coalescer" value="Coalesce Window (250 ms) Merge Into 1 Grouped Card" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n6">
+          <mxGeometry x="20.0" y="300.0" width="230.0" height="56.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="n10" value="Host Control Plane &amp; Policy" style="swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="590.0" y="92.0" width="270.0" height="510.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="host_popup" value="Host-Drawn Approval Popup (15s Safe Auto-Timeout)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n10">
+          <mxGeometry x="20.0" y="52.0" width="230.0" height="56.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="policy_save" value="Update policy.json &amp; Read virtual_hw_profile.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n10">
+          <mxGeometry x="20.0" y="162.0" width="230.0" height="68.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit_log" value="Append Event to broker_audit.jsonl" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n10">
+          <mxGeometry x="20.0" y="284.0" width="230.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="kill_job" value="Terminate Job Object / VM Immediately" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;" vertex="1" parent="n10">
+          <mxGeometry x="20.0" y="398.0" width="230.0" height="53.5" as="geometry"/>
+        </mxCell>
+        <mxCell id="n15" value="&lt;b&gt;Smart Hardware &amp; Capability Broker â€” Coalesced Approval Flow&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;font-weight:400'&gt;Swimlane Flowchart (9 steps)&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#94a3b8;fontColor=#f8fafc;fontFamily=Segoe UI;fontSize=15;strokeWidth=1.5;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="20.0" width="810.0" height="52.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="e16" value="Win32 / WMI / Device call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="app_burst" target="ipc_auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e17" value="Valid token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="ipc_auth" target="grant_chk">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e18" value="Remembered/Session hit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="grant_chk" target="ret_result">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e19" value="No grant yet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="grant_chk" target="coalescer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e20" value="1 grouped batch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="coalescer" target="host_popup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e21" value="Virtual / Real / Deny / Kill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="host_popup" target="policy_save">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e22" value="Seeded fake HWID or deny" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="policy_save" target="ret_result">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e23" value="Kill &amp; Quarantine" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="host_popup" target="kill_job">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e24" value="Typed safe response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;" edge="1" parent="1" source="ret_result" target="audit_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

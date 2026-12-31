@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/desired-state.schema.json",
+  "title": "TifaLAB Engine Desired State (desired-state.json)",
+  "description": "Declarative Kubernetes-style desired state reconciled by tifalab-container-engine on customer devices and optionally distributed from a cloud K8s control plane.",
+  "type": "object",
+  "required": ["schema_version", "stack_id", "apps"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "stack_id": { "type": "string" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "profile": { "enum": ["low-mem-8gb", "standard-16gb", "enterprise-strict"] },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "digest_sha256", "enabled", "policy_hash"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" },
+          "digest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "policy_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "enabled": { "type": "boolean" },
+          "rollback_version": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

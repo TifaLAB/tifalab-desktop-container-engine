@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/virtual-hw-profile.schema.json",
+  "title": "TifaLAB Deterministic Virtual Hardware Profile",
+  "description": "Consistent synthetic hardware identity returned to isolated apps when the host selects Allow Virtual / Spoofed so licensing and compatibility keep working without exposing real host serials.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "app_id",
+    "profile_seed_id",
+    "system_identity",
+    "cpu_memory",
+    "storage_volumes",
+    "network_location",
+    "gpu_display",
+    "peripherals_usb",
+    "privacy_capture"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "app_id": { "type": "string" },
+    "profile_seed_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "system_identity": {
+      "type": "object",
+      "required": ["machine_guid", "bios_uuid", "baseboard_serial", "computer_name", "product_id"],
+      "properties": {
+        "machine_guid": { "type": "string" },
+        "bios_uuid": { "type": "string" },
+        "baseboard_serial": { "type": "string" },
+        "computer_name": { "type": "string" },
+        "product_id": { "type": "string" },
+        "os_install_date_unix": { "type": "integer" }
+      }
+    },
+    "cpu_memory": {
+      "type": "object",
+      "properties": {
+        "brand_string": { "type": "string" },
+        "logical_cores": { "type": "integer" },
+        "total_ram_mb": { "type": "integer" },
+        "cpuid_masking_note": { "type": "string" }
+      }
+    },
+    "storage_volumes": {
+      "type": "object",
+      "properties": {
+        "system_disk_serial": { "type": "string" },
+        "system_volume_guid": { "type": "string" },
+        "volume_serial_hex": { "type": "string" }
+      }
+    },
+    "network_location": {
+      "type": "object",
+      "properties": {
+        "mac_address": { "type": "string" },
+        "adapter_description": { "type": "string" },
+        "wifi_ssid": { "type": "string" },
+        "gps_enabled": { "type": "boolean" }
+      }
+    },
+    "gpu_display": {
+      "type": "object",
+      "properties": {
+        "adapter_name": { "type": "string" },
+        "vram_mb": { "type": "integer" },
+        "monitor_edid_serial": { "type": "string" },
+        "resolution": { "type": "string" }
+      }
+    },
+    "peripherals_usb": {
+      "type": "object",
+      "properties": {
+        "usb_devices": { "type": "array", "items": { "type": "string" } },
+        "com_ports": { "type": "array", "items": { "type": "string" } },
+        "bluetooth_adapters": { "type": "array", "items": { "type": "string" } },
+        "printers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "privacy_capture": {
+      "type": "object",
+      "properties": {
+        "cameras": { "type": "array", "items": { "type": "string" } },
+        "microphones": { "type": "array", "items": { "type": "string" } },
+        "allow_system_audio": { "type": "boolean" },
+        "allow_screen_capture": { "type": "boolean" }
+      }
+    }
+  }
+}

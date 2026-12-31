@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a new capability, OS adapter, documentation improvement, or design change.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What limitation or workflow gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, API/CLI surface, or UI change you recommend.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Primary area
+      options:
+        - Core runtime / isolation (Tier 1)
+        - Tier 2 VM integration
+        - Namespaces / Networks / Mesh Map
+        - Image builder / OCI compatibility
+        - MCP Mesh / Bridges / Hardware broker
+        - Build scripts / Packaging
+        - Documentation / Tests
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Note trade-offs, security implications, or compatibility considerations (e.g., 8 GB RAM overhead, non-admin default, PolyForm Noncommercial / GPLv3 boundary).

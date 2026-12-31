@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "hello-gui-app",
+  "name": "TifaLAB Hello Safe GUI Container",
+  "version": "1.0.0",
+  "min_engine": "0.1.0",
+  "arch": ["linux/amd64", "linux/arm64", "windows/amd64"],
+  "entrypoint": ["${PYTHON}", "app.py"],
+  "common_deps": [],
+  "gui": {
+    "mode": "web-brokered",
+    "ui_contract_version": "1.0",
+    "window": {
+      "title": "TifaLAB Hello Safe GUI Container",
+      "width": 900,
+      "height": 600
+    },
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'"
+  },
+  "security": {
+    "read_only_rootfs": true,
+    "drop_all_caps": true,
+    "no_new_privileges": true,
+    "allow_x11": false,
+    "egress_mode": "deny-all",
+    "egress_allowlist": [],
+    "block_rfc1918": true,
+    "binary_allowlist": []
+  },
+  "resources": {
+    "ram_mb": 256,
+    "slot_weight": 0.5,
+    "cpu_cap_pct": 50,
+    "scratch_quota_mb": 128,
+    "pids_limit": 16
+  },
+  "storage": {
+    "vault_prefix": "apps/hello-gui-app",
+    "sqlite_mode": "broker-wal",
+    "input_mode": "staged-copy",
+    "export_mode": "permission-gate"
+  },
+  "mcp": {
+    "namespace": "hello",
+    "tools": [
+      {
+        "name": "ping",
+        "description": "Read-only container health echo.",
+        "risk_level": "read",
+        "requires_confirmation": false,
+        "required_args": [],
+        "allowed_args": ["message"]
+      },
+      {
+        "name": "stage_note",
+        "description": "Write a note inside the container scratch slot (requires human confirmation).",
+        "risk_level": "write",
+        "requires_confirmation": true,
+        "required_args": ["title", "body"],
+        "allowed_args": ["title", "body"]
+      }
+    ]
+  },
+  "license": {
+    "required": true,
+    "feature_flags": ["demo"],
+    "offline_grace_days": 30
+  }
+}

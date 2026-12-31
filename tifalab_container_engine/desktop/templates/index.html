@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TifaLAB Engine Desktop</title>
+  <link rel="stylesheet" href="/static/css/engine_desktop.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar (Docker Desktop Style) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20"><use href="/static/assets/icons/icons.svg#icon-package"></use></svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title">TifaLAB Engine</div>
+          <div class="brand-sub" id="sidebar-abi">win-amd64</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item is-active" data-tab="containers" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-grid"></use></svg>
+          <span>Containers</span>
+          <span class="nav-count" id="nav-count-containers">0</span>
+        </button>
+        <button class="nav-item" data-tab="meshmap" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-git"></use></svg>
+          <span>Mesh Map</span>
+          <span class="nav-count" id="nav-count-meshmap">0</span>
+        </button>
+        <button class="nav-item" data-tab="images" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-layers"></use></svg>
+          <span>Images &amp; .common</span>
+          <span class="nav-count" id="nav-count-images">0</span>
+        </button>
+        <button class="nav-item" data-tab="universal" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-shield"></use></svg>
+          <span>Universal Apps</span>
+          <span class="nav-count" id="nav-count-universal">0</span>
+        </button>
+        <button class="nav-item" data-tab="networks" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-workflow"></use></svg>
+          <span>Networks &amp; Peers</span>
+          <span class="nav-count" id="nav-count-networks">0</span>
+        </button>
+        <button class="nav-item" data-tab="namespaces" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-grid"></use></svg>
+          <span>Namespaces</span>
+          <span class="nav-count" id="nav-count-namespaces">0</span>
+        </button>
+        <button class="nav-item" data-tab="vault" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-dataset"></use></svg>
+          <span>Volumes &amp; S3</span>
+          <span class="nav-count" id="nav-count-vault">0</span>
+        </button>
+        <button class="nav-item" data-tab="mcp" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-plug"></use></svg>
+          <span>MCP Mesh &amp; Audit</span>
+        </button>
+        <button class="nav-item" data-tab="telemetry" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-monitors"></use></svg>
+          <span>Performance &amp; Logs</span>
+        </button>
+        <button class="nav-item" data-tab="settings" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-settings"></use></svg>
+          <span>License &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-status-pill" id="engine-pill">
+          <span class="status-dot is-ok"></span>
+          <span>Engine Online</span>
+        </div>
+        <select class="theme-select" id="select-theme" title="Switch Theme" aria-label="Theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="indigo">Indigo</option>
+          <option value="sepia">Sepia</option>
+          <option value="emerald">Emerald</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <!-- Top Operational Header -->
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 class="page-title" id="page-title">Containers</h1>
+          <span class="badge badge-info" id="badge-disk-class">SSD</span>
+          <span class="badge badge-ok" id="badge-trust-key">Ed25519 Verified</span>
+        </div>
+
+        <div class="topbar-metrics">
+          <div class="ram-widget">
+            <div class="ram-widget-top">
+              <span>Host RAM</span>
+              <span id="top-ram-text">0 / 0 MB</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="top-ram-fill"></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-poll" type="button">
+            <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-pause"></use></svg>
+            <span id="poll-label">Live</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-reconcile" type="button">
+            <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-shield"></use></svg>
+            <span>Reconcile</span>
+          </button>
+          <button class="btn btn-primary" id="btn-refresh" type="button">
+            <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-refresh"></use></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Panels -->
+      <main class="content">
+        <!-- TAB 1: CONTAINERS -->
+        <section class="tab-panel is-active" id="panel-containers">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Running Containers</div>
+              <div class="kpi-value" id="kpi-running">0</div>
+              <div class="kpi-sub" id="kpi-total-sub">0 installed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Engine &amp; Apps RAM</div>
+              <div class="kpi-value" id="kpi-engine-ram">0 MB</div>
+              <div class="kpi-sub" id="kpi-engine-cpu">0% CPU</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Namespaces / Nets</div>
+              <div class="kpi-value" id="kpi-common-size">0 MB</div>
+              <div class="kpi-sub" id="kpi-ns-net-sub">Shared .common cache</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Local-S3 Vault</div>
+              <div class="kpi-value" id="kpi-vault-objs">0</div>
+              <div class="kpi-sub" id="kpi-vault-size">0 B physical</div>
+            </div>
+          </div>
+
+          <div class="studio-steps-bar">
+            <button class="step-pill-btn" id="btn-quick-create-image" type="button">
+              <span class="step-num">1</span>
+              <span><strong>Create Image</strong><small>EXE, Folder, URL, or Ready Image</small></span>
+            </button>
+            <span class="step-arrow">&rarr;</span>
+            <button class="step-pill-btn" id="btn-quick-create-container" type="button">
+              <span class="step-num">2</span>
+              <span><strong>New Container</strong><small>RAM, Cores, Volume &amp; Vaults</small></span>
+            </button>
+            <span class="step-arrow">&rarr;</span>
+            <button class="step-pill-btn" id="btn-quick-open-networks" type="button">
+              <span class="step-num">3</span>
+              <span><strong>Connect Network</strong><small>Allow Peer Links Inside Namespace</small></span>
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Installed App Containers (.tflc)</h2>
+              <button class="btn btn-secondary" id="btn-open-install" type="button">
+                <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-plus"></use></svg>
+                <span>Install Bundle</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Application</th>
+                    <th>Mode / Egress</th>
+                    <th>RAM (USS / Cap)</th>
+                    <th>CPU %</th>
+                    <th>Port / PID</th>
+                    <th>Health</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-containers">
+                  <tr><td colspan="8" class="empty-cell">Loading containers...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: IMAGES & .COMMON -->
+        <section class="tab-panel" id="panel-images">
+          <!-- List View -->
+          <div id="images-list-view">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Signed .tflc App Images (Click any image to inspect layers &amp; build)</h2>
+                <div class="row-actions">
+                  <button class="btn btn-secondary" id="btn-img-create-uni" type="button">
+                    <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-package"></use></svg>
+                    <span>Create Image (Wizard)</span>
+                  </button>
+                  <button class="btn btn-primary" id="btn-open-install-2" type="button">
+                    <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-plus"></use></svg>
+                    <span>Install .tflc Folder</span>
+                  </button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Version</th>
+                      <th>Status</th>
+                      <th>Delta Size</th>
+                      <th>Shared .common</th>
+                      <th>Layers</th>
+                      <th>GUI Mode</th>
+                      <th>Signature</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-images">
+                    <tr><td colspan="9" class="empty-cell">Loading images...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Signed Universal App Images (EXE / Folder / Remote URL / Imported)</h2>
+                <span class="cell-sub">Click Inspect for SBOM, signature, disk savings, or New Container</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Namespace</th>
+                      <th>Version</th>
+                      <th>Source / Files</th>
+                      <th>Risk</th>
+                      <th>Used By</th>
+                      <th>Signature</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-images-universal">
+                    <tr><td colspan="8" class="empty-cell">No universal images found yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Shared .common ABI Layer Cache (Read-Only)</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ABI / Library Key</th>
+                      <th>Relative File</th>
+                      <th>Size</th>
+                      <th>SHA-256</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-common">
+                    <tr><td colspan="4" class="empty-cell">No shared .common libraries registered.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Docker Desktop-style Image Details & Layer Inspector View -->
+          <div id="images-detail-view" class="is-hidden">
+            <div class="img-breadcrumb">
+              <button class="btn btn-secondary btn-xs" id="btn-img-back" type="button">
+                <svg width="13" height="13"><use href="/static/assets/icons/icons.svg#icon-chevron-left"></use></svg>
+                <span>Images</span>
+              </button>
+              <span class="crumb-sep">/</span>
+              <span class="mono" id="img-det-crumb">-</span>
+            </div>
+
+            <div class="panel-card img-hero">
+              <div class="img-hero-left">
+                <div class="img-hero-title-row">
+                  <h2 id="img-det-name">-</h2>
+                  <span class="badge badge-muted" id="img-det-inuse">Unused</span>
+                  <span class="badge badge-ok" id="img-det-sig">Ed25519</span>
+                </div>
+                <div class="img-hero-meta">
+                  <span class="mono" id="img-det-digest">-</span>
+                  <button class="icon-btn icon-btn-xs" id="btn-img-copy-digest" type="button" title="Copy SHA-256 digest">
+                    <svg width="12" height="12"><use href="/static/assets/icons/icons.svg#icon-copy"></use></svg>
+                  </button>
+                  <span class="meta-dot">|</span>
+                  <span id="img-det-gui" class="mono">-</span>
+                </div>
+              </div>
+              <div class="img-hero-right">
+                <div class="hero-stat">
+                  <div class="hero-stat-lbl">Created</div>
+                  <div class="hero-stat-val mono" id="img-det-created">-</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-lbl">Delta Size</div>
+                  <div class="hero-stat-val mono" id="img-det-delta">-</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-lbl">Shared .common</div>
+                  <div class="hero-stat-val mono" id="img-det-common">-</div>
+                </div>
+                <div class="row-actions" id="img-det-actions"></div>
+              </div>
+            </div>
+
+            <!-- Proportional Layer Composition Bar -->
+            <div class="panel-card img-size-bar-card">
+              <div class="panel-head">
+                <h2>Layer Composition &amp; Size Breakdown</h2>
+                <span class="mono cell-sub" id="img-det-total-line">-</span>
+              </div>
+              <div class="img-bar-body">
+                <div class="stacked-bar" id="img-stacked-bar"></div>
+                <div class="bar-legend" id="img-bar-legend"></div>
+              </div>
+            </div>
+
+            <!-- Split Pane: Left Layers List (Docker Desktop style) / Right Inspector Tabs -->
+            <div class="img-split">
+              <div class="panel-card img-layers-card">
+                <div class="panel-head">
+                  <h2 id="img-layers-heading">Layers (0)</h2>
+                  <span class="cell-sub">Click a layer</span>
+                </div>
+                <div class="layers-list" id="img-layers-list"></div>
+              </div>
+
+              <div class="panel-card img-inspector-card">
+                <div class="inspector-tabs">
+                  <button class="insp-tab is-active" data-insp="layer" type="button">Layer Detail</button>
+                  <button class="insp-tab" data-insp="recipe" type="button">Build Recipe</button>
+                  <button class="insp-tab" data-insp="packages" type="button">Packages / SBOM</button>
+                  <button class="insp-tab" data-insp="audit" type="button">Security Audit</button>
+                  <button class="insp-tab" data-insp="manifest" type="button">Manifest JSON</button>
+                </div>
+
+                <div class="insp-body">
+                  <!-- Layer Detail -->
+                  <div class="insp-panel is-active" id="insp-layer">
+                    <div class="kv-row"><span>Instruction</span><code id="ld-inst">-</code></div>
+                    <div class="kv-row"><span>Command</span><code id="ld-cmd">-</code></div>
+                    <div class="kv-row"><span>Size / Files</span><code id="ld-size">-</code></div>
+                    <div class="kv-row"><span>SHA-256 Digest</span><code id="ld-digest">-</code></div>
+                    <p class="insp-desc" id="ld-desc">-</p>
+                    <div class="table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>File Path (largest first, up to 60)</th>
+                            <th>Size</th>
+                          </tr>
+                        </thead>
+                        <tbody id="tbody-ld-files">
+                          <tr><td colspan="2" class="empty-cell">No files in this metadata layer.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Build Recipe / How Collected -->
+                  <div class="insp-panel" id="insp-recipe">
+                    <div class="pipeline-list" id="img-pipeline-list"></div>
+                    <div class="recipe-subhead">
+                      <span>Container / OCI Dockerfile</span>
+                      <span class="badge badge-muted" id="img-df-source">None</span>
+                    </div>
+                    <pre class="code-box" id="img-dockerfile-box">No Dockerfile found for this image.</pre>
+                  </div>
+
+                  <!-- Packages / SBOM -->
+                  <div class="insp-panel" id="insp-packages">
+                    <div class="recipe-subhead">
+                      <span>Software Bill of Materials</span>
+                      <span class="mono cell-sub" id="img-sbom-ver">-</span>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>Package</th>
+                            <th>Version</th>
+                            <th>Type</th>
+                            <th>Source</th>
+                          </tr>
+                        </thead>
+                        <tbody id="tbody-img-packages">
+                          <tr><td colspan="4" class="empty-cell">No SBOM packages listed.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Security Audit -->
+                  <div class="insp-panel" id="insp-audit">
+                    <p class="insp-desc">Local offline policy &amp; cryptographic audit of this .tflc image (verifies signatures and sandbox flags; not a cloud CVE vulnerability feed).</p>
+                    <div class="table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>Check</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                            <th>Why It Matters</th>
+                          </tr>
+                        </thead>
+                        <tbody id="tbody-img-audit"></tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Manifest JSON -->
+                  <div class="insp-panel" id="insp-manifest">
+                    <pre class="code-box" id="img-manifest-box"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: VOLUMES & S3 -->
+        <section class="tab-panel" id="panel-vault">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Physical Vault Size</div>
+              <div class="kpi-value" id="v-physical">0 B</div>
+              <div class="kpi-sub" id="v-dedup">0 B saved by dedup</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">SQLite WAL Broker</div>
+              <div class="kpi-value" id="v-db-size">0 KB</div>
+              <div class="kpi-sub" id="v-busy">0 SQLITE_BUSY</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Staging / Scratch</div>
+              <div class="kpi-value" id="v-scratch">0 B</div>
+              <div class="kpi-sub" id="v-staging">0 B staging residual</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Encrypted Backups</div>
+              <div class="kpi-value" id="v-backups-count">0</div>
+              <div class="kpi-sub">AES-256-GCM (.tflbak)</div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button class="btn btn-primary" id="btn-open-import" type="button">
+              <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-import"></use></svg>
+              <span>Import File (Permission Gate)</span>
+            </button>
+            <button class="btn btn-secondary" id="btn-open-backup" type="button">
+              <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-save"></use></svg>
+              <span>Create .tflbak Backup</span>
+            </button>
+            <button class="btn btn-secondary" id="btn-wal-ckpt" type="button">
+              <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-refresh"></use></svg>
+              <span>WAL Checkpoint</span>
+            </button>
+            <button class="btn btn-secondary" id="btn-clean-scratch" type="button">
+              <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-trash"></use></svg>
+              <span>Clean Scratch</span>
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Dedicated Container Vaults (Work Files &amp; Outputs)</h2>
+              <span class="cell-sub">Per-container isolated input/output directories &amp; min/max volume space</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Container</th>
+                    <th>Namespace</th>
+                    <th>Work Vault (Mode / Size)</th>
+                    <th>Output Vault (Size)</th>
+                    <th>Total / Quota</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dedicated-vaults">
+                  <tr><td colspan="6" class="empty-cell">Loading dedicated vaults...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Local-S3 Objects (cas-vault-v1)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Prefix</th>
+                    <th>Logical Name</th>
+                    <th>Owner App</th>
+                    <th>Size</th>
+                    <th>SHA-256</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-vault-objects">
+                  <tr><td colspan="6" class="empty-cell">Vault is empty.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Encrypted Backup Snapshots (.tflbak)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Backup Archive</th>
+                    <th>Encrypted Size</th>
+                    <th>Path</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-backups">
+                  <tr><td colspan="3" class="empty-cell">No backups created yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MCP MESH & AUDIT -->
+        <section class="tab-panel" id="panel-mcp">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Registered MCP Mesh Tools (Closed Allowlist)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tool Name</th>
+                    <th>App</th>
+                    <th>Risk Level</th>
+                    <th>Human Approval</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-mcp-tools">
+                  <tr><td colspan="6" class="empty-cell">No MCP tools registered.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Immutable Chatbot &amp; MCP Audit Log</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Session</th>
+                    <th>Tool</th>
+                    <th>Status</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-mcp-audit">
+                  <tr><td colspan="5" class="empty-cell">No audit events recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PERFORMANCE & LOGS -->
+        <section class="tab-panel" id="panel-telemetry">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Disk Profile</div>
+              <div class="kpi-value" id="t-disk-class">SSD</div>
+              <div class="kpi-sub" id="t-disk-reason">probe</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Stream Buffer</div>
+              <div class="kpi-value" id="t-buf-size">1 MB</div>
+              <div class="kpi-sub" id="t-io-max">Max 2 concurrent I/O</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Scheduler Slot</div>
+              <div class="kpi-value" id="t-slot-weight">0.00 / 1.00</div>
+              <div class="kpi-sub" id="t-threads">Recommended threads: 2</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Backup Priority</div>
+              <div class="kpi-value" id="t-bak-prio">below_normal</div>
+              <div class="kpi-sub" id="t-ckpt-pages">WAL ckpt: 1000 pages</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Step Telemetry Stream (S0 - S9)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>App</th>
+                    <th>Step</th>
+                    <th>Wall (ms)</th>
+                    <th>USS (MB)</th>
+                    <th>CPU %</th>
+                    <th>Sockets</th>
+                    <th>Vault Objects</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-telemetry">
+                  <tr><td colspan="8" class="empty-cell">No step telemetry events yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: UNIVERSAL DESKTOP APPS -->
+        <section class="tab-panel" id="panel-universal">
+          <div class="studio-steps-bar">
+            <button class="step-pill-btn" id="btn-u-wizard-image" type="button">
+              <span class="step-num">1</span>
+              <span><strong>Create Image</strong><small>EXE / Folder / URL / Ready Image</small></span>
+            </button>
+            <span class="step-arrow">&rarr;</span>
+            <button class="step-pill-btn" id="btn-u-wizard-container" type="button">
+              <span class="step-num">2</span>
+              <span><strong>New Container</strong><small>Pick Image, Limits &amp; Vaults</small></span>
+            </button>
+            <span class="step-arrow">&rarr;</span>
+            <button class="step-pill-btn" id="btn-u-wizard-network" type="button">
+              <span class="step-num">3</span>
+              <span><strong>Networks &amp; Peers</strong><small>Link Containers Inside Namespace</small></span>
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Tier 1 Ready</div>
+              <div class="kpi-value" id="u-tier1-ready">YES</div>
+              <div class="kpi-sub">Low-IL / Job Object (0 VM)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Host Headroom</div>
+              <div class="kpi-value" id="u-tier2-ready">Checking</div>
+              <div class="kpi-sub" id="u-tier2-sub">CPU / RAM / Disk</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Universal Apps</div>
+              <div class="kpi-value" id="u-apps-count">0</div>
+              <div class="kpi-sub" id="u-roots-sub">Scanning roots...</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Signed Images</div>
+              <div class="kpi-value" id="u-imgs-count">0</div>
+              <div class="kpi-sub" id="u-dup-sub">Ed25519 verified</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Isolated Container Instances (Low-IL / Job Object / Dedicated Vaults)</h2>
+              <div class="row-actions">
+                <button class="btn btn-secondary" id="btn-u-browse-root" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-folder-open"></use></svg>
+                  <span>Add Root</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-u-convert-exe" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-package"></use></svg>
+                  <span>Create Image</span>
+                </button>
+                <button class="btn btn-primary" id="btn-u-download-url" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-plus"></use></svg>
+                  <span>New Container</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status / IL</th>
+                    <th>Container / Namespace</th>
+                    <th>RAM (Live / Min–Max)</th>
+                    <th>CPU Cores</th>
+                    <th>Volume (Used / Max)</th>
+                    <th>Vaults / Network</th>
+                    <th>Signature</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-universal-containers">
+                  <tr><td colspan="8" class="empty-cell">Loading universal apps...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Signed Universal App Images</h2>
+              <span class="cell-sub">Reusable immutable base images — create multiple containers from any image</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Namespace</th>
+                    <th>Version</th>
+                    <th>Files / Size</th>
+                    <th>Static Risk</th>
+                    <th>Used By</th>
+                    <th>Signature</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-universal-images">
+                  <tr><td colspan="8" class="empty-cell">No universal images built yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: RIVERWAVE CONTAINER MESH MAP -->
+        <section class="tab-panel" id="panel-meshmap">
+          <div class="panel-card rw-stage-card">
+            <div class="panel-head rw-head">
+              <div class="rw-title-block">
+                <h2>Container Mesh Map <span class="rw-style-pill">RiverWave Style</span></h2>
+                <span class="cell-sub" id="rw-root-label">Root: --</span>
+              </div>
+              <div class="rw-summary-pills">
+                <span class="rw-pill rw-pill-online" id="rw-stat-online">0 Online</span>
+                <span class="rw-pill rw-pill-offline" id="rw-stat-offline">0 Offline</span>
+                <span class="rw-pill rw-pill-info" id="rw-stat-links">0 Links</span>
+                <span class="rw-pill rw-pill-deny" id="rw-stat-barriers">0 Barriers</span>
+              </div>
+            </div>
+
+            <div class="rw-toolbar">
+              <div class="rw-filter-group" role="group" aria-label="Status Filter">
+                <button class="rw-chip is-active" data-rw-filter="all" type="button">All</button>
+                <button class="rw-chip" data-rw-filter="online" type="button">Online Only</button>
+                <button class="rw-chip" data-rw-filter="offline" type="button">Offline Only</button>
+                <button class="rw-chip" data-rw-filter="linked" type="button">Connected Only</button>
+              </div>
+              <select class="input-ctrl input-compact" id="rw-ns-filter" aria-label="Filter Namespace">
+                <option value="">All Namespaces</option>
+              </select>
+              <input class="input-ctrl input-compact rw-search" id="rw-search" type="search" placeholder="Search container, role, or :port..." />
+              <div class="rw-zoom-group">
+                <button class="btn btn-xs btn-secondary" id="rw-zoom-out" type="button" title="Zoom Out">-</button>
+                <span class="mono rw-zoom-val" id="rw-zoom-val">100%</span>
+                <button class="btn btn-xs btn-secondary" id="rw-zoom-in" type="button" title="Zoom In">+</button>
+                <button class="btn btn-xs btn-secondary" id="rw-zoom-reset" type="button" title="Reset View">Fit</button>
+              </div>
+            </div>
+
+            <div class="rw-legend">
+              <span><i class="rw-dot rw-dot-online"></i>Online</span>
+              <span><i class="rw-dot rw-dot-offline"></i>Offline</span>
+              <span><i class="rw-line-sample rw-ls-flow"></i>Flowing (Both Online)</span>
+              <span><i class="rw-line-sample rw-ls-deg"></i>Peer Offline</span>
+              <span><i class="rw-line-sample rw-ls-off"></i>Planned (Both Offline)</span>
+              <span><i class="rw-line-sample rw-ls-deny"></i>Cross-NS Denied</span>
+            </div>
+
+            <div class="rw-canvas-wrap" id="rw-canvas-wrap">
+              <svg id="rw-mesh-svg" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Interactive container namespace mesh map"></svg>
+            </div>
+
+            <div class="rw-inspector" id="rw-inspector">
+              <div class="rw-inspector-main" id="rw-inspector-body">
+                Click any container station to inspect status, port, PID, RAM, Vault, and live peer connections. Hover to trace links.
+              </div>
+              <div class="rw-inspector-actions" id="rw-inspector-actions"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: NETWORKS & PEERS -->
+        <section class="tab-panel" id="panel-networks">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Intra-Namespace Container Networks &amp; Peer Links</h2>
+              <div class="row-actions">
+                <button class="btn btn-secondary" id="btn-net-add-peer" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-link"></use></svg>
+                  <span>Connect Containers (Peer Link)</span>
+                </button>
+                <button class="btn btn-primary" id="btn-net-create" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-plus"></use></svg>
+                  <span>Create Network</span>
+                </button>
+              </div>
+            </div>
+            <div class="info-banner">
+              <svg width="15" height="15"><use href="/static/assets/icons/icons.svg#icon-shield"></use></svg>
+              <span>Containers inside the <strong>same namespace</strong> can be explicitly linked here (for example, letting <code>claude-code</code> connect to another container inside <code>ai-agents</code> via loopback ports, MCP tools, or a dedicated peer-exchange folder). Cross-namespace links stay <strong>blocked by default</strong> — use the 1-Way File Bridge under <strong>Namespaces</strong> for cross-namespace transfers.</span>
+            </div>
+            <div class="topology-wrap" id="network-topology-wrap"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Defined Networks</h2>
+            </div>
+            <div id="networks-list-container" class="networks-cards-wrap">
+              <div class="empty-cell">No networks defined yet. Click 'Create Network' to start.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: NAMESPACES (GROUP ISOLATION) -->
+        <section class="tab-panel" id="panel-namespaces">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Namespace Isolation Groups (Zero Cross-Access by Default)</h2>
+              <div class="row-actions">
+                <button class="btn btn-secondary" id="btn-ns-init" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-layers"></use></svg>
+                  <span>Init Default 4</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-ns-create" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-plus"></use></svg>
+                  <span>Create Namespace</span>
+                </button>
+                <button class="btn btn-primary" id="btn-ns-bridge" type="button">
+                  <svg width="14" height="14"><use href="/static/assets/icons/icons.svg#icon-shield"></use></svg>
+                  <span>Bridge File (1-Way)</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Namespace</th>
+                    <th>Trust Class</th>
+                    <th>Shared Volumes / Nets</th>
+                    <th>Network Zone</th>
+                    <th>RAM Quota</th>
+                    <th>Containers</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-namespaces">
+                  <tr><td colspan="7" class="empty-cell">Loading namespaces...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: LICENSE & SETTINGS -->
+        <section class="tab-panel" id="panel-settings">
+          <div class="two-col">
+            <div class="panel-card">
+              <div class="panel-head"><h2>Engine Roots &amp; Live Monitoring</h2></div>
+              <div class="form-body">
+                <div class="kv-row"><span>Engine State Root</span><code id="set-root">-</code></div>
+                <div class="kv-row"><span>Host ABI / Hardware</span><code id="set-abi">-</code></div>
+                <div class="kv-row"><span>Public Trust Key</span><code id="set-pub-key">-</code></div>
+                <label class="field-label" for="select-disk-mode">Disk I/O Profile Override</label>
+                <div class="inline-row">
+                  <select id="select-disk-mode" class="input-ctrl">
+                    <option value="auto">Auto Detect (Recommended)</option>
+                    <option value="ssd">Force SSD (1 MB buffer, 2 IO)</option>
+                    <option value="hdd">Force HDD (8 MB seq buffer, 1 IO)</option>
+                  </select>
+                  <button class="btn btn-primary" id="btn-apply-disk-mode" type="button">Apply</button>
+                </div>
+                <label class="field-label">Registered Universal Container Roots</label>
+                <div id="settings-roots-list" class="roots-chip-list"></div>
+                <div class="inline-row">
+                  <button class="btn btn-secondary btn-xs" id="btn-set-add-root" type="button">+ Browse &amp; Add Root</button>
+                </div>
+                <div class="settings-checks">
+                  <label class="check-row"><input type="checkbox" id="set-scan-ns" /> Scan <code>namespaces/*</code> automatically (recommended)</label>
+                  <label class="check-row"><input type="checkbox" id="set-show-legacy" /> Show legacy flat backup copies when no namespace copy exists</label>
+                </div>
+                <label class="field-label" for="set-poll-ms">Live Status Poll Interval (ms)</label>
+                <input id="set-poll-ms" class="input-ctrl" type="number" min="1000" max="60000" step="500" value="2500" />
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head"><h2>Containment &amp; Security Defaults</h2></div>
+              <div class="form-body">
+                <label class="field-label" for="set-default-iso">Default Isolation Mode</label>
+                <select id="set-default-iso" class="input-ctrl">
+                  <option value="low-il">Low-IL Restricted Token + Job Object (0 VM)</option>
+                  <option value="appcontainer">AppContainer Plan (Explicit-Allow + NTFS DENY)</option>
+                  <option value="tier2-wsb">Tier 2 Windows Sandbox (.wsb VM)</option>
+                </select>
+                <label class="field-label" for="set-default-ns">Default Target Namespace</label>
+                <input id="set-default-ns" class="input-ctrl" type="text" value="ai-agents" />
+                <div class="settings-checks">
+                  <label class="check-row"><input type="checkbox" id="set-verify-sig" /> Verify Ed25519 signature + SHA-256 on launch (INV-01)</label>
+                  <label class="check-row"><input type="checkbox" id="set-hardlink" /> Hardlink image binaries to save disk space (~313 MB/app)</label>
+                  <label class="check-row"><input type="checkbox" id="set-kill-job" /> Require <code>KILL_ON_JOB_CLOSE</code> orphan cleanup (INV-09)</label>
+                  <label class="check-row"><input type="checkbox" id="set-shred-q" /> Auto-shred quarantine download folder after build</label>
+                </div>
+                <label class="field-label" for="set-env-allowlist">Env Allowlist Key Names (INV-06 — comma or newline separated)</label>
+                <textarea id="set-env-allowlist" class="input-ctrl textarea-ctrl" rows="3"></textarea>
+                <label class="field-label" for="set-bridge-excludes">Vault Push / Safe Copy Excludes (INV-10)</label>
+                <textarea id="set-bridge-excludes" class="input-ctrl textarea-ctrl" rows="2"></textarea>
+                <div class="inline-row">
+                  <button class="btn btn-primary" id="btn-save-engine-settings" type="button">Save Engine Settings</button>
+                  <span class="result-line" id="set-save-status"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Containment Self-Test (INV-01 to INV-10)</h2>
+                <div class="inline-row">
+                  <select id="probe-container-select" class="input-ctrl input-compact"></select>
+                  <button class="btn btn-primary btn-xs" id="btn-run-probes" type="button">Run Probes</button>
+                </div>
+              </div>
+              <div class="form-body" id="settings-probes-body">
+                <div class="cell-sub">Select a container and click Run Probes to inspect signature, Low-IL write isolation, overlay label, env leaks, loopback auth, and caps.</div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head"><h2>Offline Ed25519 License Tool (Dev)</h2></div>
+              <div class="form-body">
+                <label class="field-label" for="lic-app-id">App ID</label>
+                <input id="lic-app-id" class="input-ctrl" type="text" value="hello-gui-app" />
+                <label class="field-label" for="lic-token-box">Signed License Token</label>
+                <textarea id="lic-token-box" class="input-ctrl textarea-ctrl" rows="3" placeholder="Paste or issue a signed offline token..."></textarea>
+                <div class="inline-row">
+                  <button class="btn btn-secondary" id="btn-issue-dev-lic" type="button">Issue Dev Token</button>
+                  <button class="btn btn-primary" id="btn-verify-lic" type="button">Verify License</button>
+                </div>
+                <div class="result-line" id="lic-result"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Status Bar (Docker Desktop Style) -->
+      <footer class="statusbar">
+        <span id="status-left">Windows Native 8 GB Mode (No Hypervisor / No Docker VM)</span>
+        <span id="status-right">Last sync: --</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop is-hidden" id="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title">Action</h3>
+        <button class="icon-btn" id="btn-modal-close" type="button">
+          <svg width="16" height="16"><use href="/static/assets/icons/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="btn-modal-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="btn-modal-submit" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="/static/js/engine_desktop.js"></script>
+  <script src="/static/js/engine_desktop_studio.js"></script>
+  <script src="/static/js/engine_desktop_meshmap.js"></script>
+</body>
+</html>

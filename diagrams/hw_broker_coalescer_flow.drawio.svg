@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="882" height="654" viewBox="0 0 882 654" style="background:#ffffff" content="&lt;mxfile host=&quot;tifalab-drawio-mcps-lib&quot; modified=&quot;2026-12-29T15:48:04.000Z&quot; agent=&quot;TifaLAB Draw.io MCP&quot; version=&quot;1.0.0&quot; type=&quot;device&quot; compressed=&quot;false&quot;&gt;
+  &lt;diagram id=&quot;pg_bbf3f3a7&quot; name=&quot;Flowchart&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;940&quot; pageHeight=&quot;682&quot; background=&quot;#ffffff&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;n3&quot; value=&quot;Isolated Container App&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;92.0&quot; width=&quot;270.0&quot; height=&quot;510.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;app_burst&quot; value=&quot;App Queries HWID / MAC / Disk / Mic (Burst of 20+ calls)&quot; style=&quot;rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n3&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;52.0&quot; width=&quot;230.0&quot; height=&quot;53.5&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ret_result&quot; value=&quot;Return Virtual Profile, Real Value, or Access Denied&quot; style=&quot;shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n3&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;159.5&quot; width=&quot;230.0&quot; height=&quot;54.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n6&quot; value=&quot;Trusted Broker Plane&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;320.0&quot; y=&quot;92.0&quot; width=&quot;270.0&quot; height=&quot;510.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ipc_auth&quot; value=&quot;Verify Named-Pipe / Loopback Token (Fail-Closed 401)&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n6&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;52.0&quot; width=&quot;230.0&quot; height=&quot;56.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;grant_chk&quot; value=&quot;Existing Grant?&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n6&quot;&gt;
+          &lt;mxGeometry x=&quot;60.0&quot; y=&quot;162.0&quot; width=&quot;150.0&quot; height=&quot;84.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;coalescer&quot; value=&quot;Coalesce Window (250 ms) Merge Into 1 Grouped Card&quot; style=&quot;shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n6&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;300.0&quot; width=&quot;230.0&quot; height=&quot;56.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n10&quot; value=&quot;Host Control Plane &amp;amp; Policy&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;horizontal=1;collapsible=0;fontStyle=1;fillColor=#f0f4f8;strokeColor=#94a3b8;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;590.0&quot; y=&quot;92.0&quot; width=&quot;270.0&quot; height=&quot;510.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;host_popup&quot; value=&quot;Host-Drawn Approval Popup (15s Safe Auto-Timeout)&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n10&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;52.0&quot; width=&quot;230.0&quot; height=&quot;56.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;policy_save&quot; value=&quot;Update policy.json &amp;amp; Read virtual_hw_profile.json&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n10&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;162.0&quot; width=&quot;230.0&quot; height=&quot;68.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;audit_log&quot; value=&quot;Append Event to broker_audit.jsonl&quot; style=&quot;shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n10&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;284.0&quot; width=&quot;230.0&quot; height=&quot;60.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;kill_job&quot; value=&quot;Terminate Job Object / VM Immediately&quot; style=&quot;rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n10&quot;&gt;
+          &lt;mxGeometry x=&quot;20.0&quot; y=&quot;398.0&quot; width=&quot;230.0&quot; height=&quot;53.5&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n15&quot; value=&quot;&amp;lt;b&amp;gt;Smart Hardware &amp;amp; Capability Broker â€” Coalesced Approval Flow&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:11px;font-weight:400&#x27;&amp;gt;Swimlane Flowchart (9 steps)&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#94a3b8;fontColor=#f8fafc;fontFamily=Segoe UI;fontSize=15;strokeWidth=1.5;align=left;spacingLeft=14;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;20.0&quot; width=&quot;810.0&quot; height=&quot;52.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e16&quot; value=&quot;Win32 / WMI / Device call&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;app_burst&quot; target=&quot;ipc_auth&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e17&quot; value=&quot;Valid token&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ipc_auth&quot; target=&quot;grant_chk&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e18&quot; value=&quot;Remembered/Session hit&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;grant_chk&quot; target=&quot;ret_result&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e19&quot; value=&quot;No grant yet&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;grant_chk&quot; target=&quot;coalescer&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e20&quot; value=&quot;1 grouped batch&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;coalescer&quot; target=&quot;host_popup&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e21&quot; value=&quot;Virtual / Real / Deny / Kill&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;host_popup&quot; target=&quot;policy_save&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e22&quot; value=&quot;Seeded fake HWID or deny&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;policy_save&quot; target=&quot;ret_result&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e23&quot; value=&quot;Kill &amp;amp; Quarantine&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;host_popup&quot; target=&quot;kill_job&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e24&quot; value=&quot;Typed safe response&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ret_result&quot; target=&quot;audit_log&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke"/></marker><marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.2"/></marker></defs>
+<rect x="0" y="0" width="882" height="654" fill="#ffffff"/>
+<rect x="36.0" y="108.0" width="270.0" height="510.0" rx="2" fill="#f0f4f8" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 36.0 138.0 L 306.0 138.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="171.0" y="127.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;font-weight:700;fill:#0f172a">Isolated Container App</text>
+<rect x="306.0" y="108.0" width="270.0" height="510.0" rx="2" fill="#f0f4f8" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 306.0 138.0 L 576.0 138.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="441.0" y="127.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;font-weight:700;fill:#0f172a">Trusted Broker Plane</text>
+<rect x="576.0" y="108.0" width="270.0" height="510.0" rx="2" fill="#f0f4f8" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 576.0 138.0 L 846.0 138.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="711.0" y="127.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;font-weight:700;fill:#0f172a">Host Control Plane &amp; Policy</text>
+<rect x="56.0" y="160.0" width="230.0" height="53.5" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="171.0" y="190.9" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">App Queries HWID / MAC / Disk / Mic (Burst of 20+ calls)</text>
+<polygon points="72.0,267.5 286.0,267.5 270.0,321.5 56.0,321.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="171.0" y="298.7" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Return Virtual Profile, Real Value, or Access Denied</text>
+<rect x="326.0" y="160.0" width="230.0" height="56.0" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+<text x="441.0" y="192.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Verify Named-Pipe / Loopback Token (Fail-Closed 401)</text>
+<polygon points="441.0,270.0 516.0,312.0 441.0,354.0 366.0,312.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="441.0" y="316.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Existing Grant?</text>
+<rect x="326.0" y="408.0" width="230.0" height="56.0" rx="2" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="441.0" y="440.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Coalesce Window (250 ms) Merge Into 1 Grouped Card</text>
+<rect x="596.0" y="160.0" width="230.0" height="56.0" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+<text x="711.0" y="192.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Host-Drawn Approval Popup (15s Safe Auto-Timeout)</text>
+<path d="M 596.0 281.0 v 46.0 a 115.0 11.0 0 0 0 230.0 0 v -46.0 z" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<ellipse cx="711.0" cy="281.0" rx="115.0" ry="11.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="711.0" y="308.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Update policy.json &amp; Read virtual_hw_profile.json</text>
+<rect x="596.0" y="392.0" width="230.0" height="60.0" rx="2" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+<text x="711.0" y="426.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Append Event to broker_audit.jsonl</text>
+<rect x="596.0" y="506.0" width="230.0" height="53.5" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="711.0" y="537.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Terminate Job Object / VM Immediately</text>
+<rect x="36.0" y="36.0" width="810.0" height="52.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44.0" y="58.2" text-anchor="start" style="font-family:Segoe UI;font-size:15.0px;fill:#f8fafc">Smart Hardware &amp; Capability Broker â€” Coalesced Approval Flow</text>
+<text x="44.0" y="76.2" text-anchor="start" style="font-family:Segoe UI;font-size:15.0px;fill:#f8fafc">Swimlane Flowchart (9 steps)</text>
+<path d="M 286.0 186.8 L 326.0 188.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="220.8" y="172.4" width="170.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="306.0" y="183.4" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Win32 / WMI / Device call</text>
+<path d="M 441.0 216.0 L 441.0 270.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="401.2" y="228.0" width="79.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="441.0" y="239.0" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Valid token</text>
+<path d="M 366.0 312.0 L 366.0 303.2 L 286.0 303.2 L 286.0 294.5" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="250.5" y="288.2" width="151.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="326.0" y="299.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Remembered/Session hit</text>
+<path d="M 441.0 354.0 L 441.0 408.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="398.0" y="366.0" width="86.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="441.0" y="377.0" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">No grant yet</text>
+<path d="M 441.0 408.0 L 441.0 312.0 L 711.0 312.0 L 711.0 216.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="523.2" y="297.0" width="105.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="576.0" y="308.0" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">1 grouped batch</text>
+<path d="M 711.0 216.0 L 711.0 270.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="616.0" y="228.0" width="190.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="711.0" y="239.0" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Virtual / Real / Deny / Kill</text>
+<path d="M 596.0 304.0 L 596.0 299.2 L 286.0 299.2 L 286.0 294.5" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="359.0" y="284.2" width="164.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="441.0" y="295.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Seeded fake HWID or deny</text>
+<path d="M 711.0 216.0 L 711.0 506.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="651.8" y="346.0" width="118.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="711.0" y="357.0" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Kill &amp; Quarantine</text>
+<path d="M 171.0 321.5 L 171.0 371.8 L 596.0 371.8 L 596.0 422.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="317.8" y="356.8" width="131.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="383.5" y="367.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Typed safe response</text>
+</svg>

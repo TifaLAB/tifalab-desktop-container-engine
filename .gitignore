@@ -1,0 +1,43 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Build & packaging outputs
+dist_portable_build/
+dist_packages/
+dist/
+build/
+.build_venv/
+.build_container_venv/
+*.spec
+target/
+
+# Local runtime state & secrets (NEVER commit!)
+engine_state/
+.tifalab_engine_state/
+.quarantine/
+containers/
+/images/
+!docs/images/
+*.priv.pem
+*.pfx
+*.key
+*.tflbak
+license.watermark.json
+universal_roots.json
+logs/
+*.log
+
+# Office lock files, editor backups, and private R&D boundaries (NEVER publish!)
+~$*
+.$*.bkp
+*.bkp
+*.tmp
+.env
+.env.*
+private_docs/
+internal_docs/
+*_private_workspace/
+*_internal_rnd/

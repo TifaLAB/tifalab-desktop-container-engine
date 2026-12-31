@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/tifalab.vendor-app.schema.json",
+  "title": "TifaLAB Universal Vendor Desktop App Container Manifest",
+  "description": "Manifest for isolating any third-party desktop application (EXE, MSI, Electron, Qt, Java, .NET) inside TifaLAB Container Engine with virtualized Program Files/Registry, GUI isolation, and smart hardware permission brokering.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "tier",
+    "backend",
+    "installer",
+    "gui_isolation",
+    "hardware_policy",
+    "network"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,62}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "vendor": { "type": "string" },
+    "tier": {
+      "enum": ["tier1a-win-box", "tier1b-install-bubble", "tier2-microvm-gui"]
+    },
+    "backend": {
+      "enum": ["appcontainer-native", "native-shim", "sbie", "windows-sandbox", "hyperv", "qemu-whpx"]
+    },
+    "installer": {
+      "type": "object",
+      "required": ["source_path", "sha256", "kind"],
+      "properties": {
+        "source_path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "kind": { "enum": ["portable-exe", "nsis", "inno-setup", "msi", "wix", "squirrel-electron", "unknown-exe"] },
+        "requested_elevation": { "enum": ["asInvoker", "highestAvailable", "requireAdministrator", "unknown"] },
+        "arch": { "enum": ["x86", "x64", "arm64", "unknown"] },
+        "fake_admin_enabled": { "type": "boolean" },
+        "entry_executable": { "type": "string" }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "properties": {
+        "virtual_program_files": { "type": "boolean" },
+        "virtual_registry": { "type": "boolean" },
+        "block_real_scm_services": { "type": "boolean" },
+        "block_host_startup": { "type": "boolean" }
+      }
+    },
+    "gui_isolation": {
+      "type": "object",
+      "required": ["isolated_desktop", "clipboard_mode", "block_screen_capture", "block_global_hooks"],
+      "properties": {
+        "isolated_desktop": { "type": "boolean" },
+        "uipi_low_integrity": { "type": "boolean" },
+        "clipboard_mode": { "enum": ["isolated", "paste-once-broker", "read-only-broker"] },
+        "block_screen_capture": { "type": "boolean" },
+        "block_global_hooks": { "type": "boolean" },
+        "badge_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "badge_label": { "type": "string" }
+      }
+    },
+    "hardware_policy": {
+      "type": "object",
+      "required": ["mode", "categories"],
+      "properties": {
+        "mode": { "enum": ["prompt-coalesced", "strict-virtual", "strict-deny"] },
+        "timeout_sec": { "type": "integer", "minimum": 3, "maximum": 120 },
+        "coalesce_ms": { "type": "integer", "minimum": 50, "maximum": 2000 },
+        "categories": {
+          "type": "object",
+          "properties": {
+            "system_identity": { "$ref": "#/$defs/decision" },
+            "cpu_memory": { "$ref": "#/$defs/decision" },
+            "storage_volumes": { "$ref": "#/$defs/decision" },
+            "network_location": { "$ref": "#/$defs/decision" },
+            "gpu_display": { "$ref": "#/$defs/decision" },
+            "peripherals_usb": { "$ref": "#/$defs/decision" },
+            "privacy_capture": { "$ref": "#/$defs/decision" }
+          }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": ["egress_mode"],
+      "properties": {
+        "egress_mode": { "enum": ["deny-all", "controlled-http", "allowlist"] },
+        "allowlist": { "type": "array", "items": { "type": "string" } },
+        "block_rfc1918": { "type": "boolean" }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "ram_mb": { "type": "integer", "minimum": 64, "maximum": 16384 },
+        "pids_limit": { "type": "integer", "minimum": 4, "maximum": 256 },
+        "scratch_quota_mb": { "type": "integer", "minimum": 64 }
+      }
+    }
+  },
+  "$defs": {
+    "decision": {
+      "enum": ["prompt", "allow_virtual", "allow_real_once", "allow_real_remember", "deny"]
+    }
+  }
+}

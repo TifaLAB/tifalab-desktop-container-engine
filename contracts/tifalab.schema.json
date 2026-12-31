@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tifalab.dev/schemas/tifalab.schema.json",
+  "title": "TifaLAB Container Manifest (tifalab.json)",
+  "description": "Extends an OCI bundle (config.json + rootfs/) with safe GUI brokering, .common ABI layers, Input/Export permission gates, egress allowlist, RAM/CPU/disk caps, MCP tool scopes, and offline license policy.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "version",
+    "entrypoint",
+    "gui",
+    "security",
+    "resources",
+    "storage",
+    "mcp"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,62}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "min_engine": { "type": "string" },
+    "arch": {
+      "type": "array",
+      "items": { "enum": ["linux/amd64", "linux/arm64", "windows/amd64"] }
+    },
+    "entrypoint": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "common_deps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lib", "version", "abi"],
+        "properties": {
+          "lib": { "type": "string" },
+          "version": { "type": "string" },
+          "abi": { "type": "string", "description": "e.g. win-amd64-py314 or linux-amd64-py312" }
+        }
+      }
+    },
+    "gui": {
+      "type": "object",
+      "required": ["mode", "csp"],
+      "properties": {
+        "mode": { "enum": ["headless", "web-brokered", "tkinter-native", "wayland-relay", "microvm-gui"] },
+        "ui_contract_version": { "type": "string" },
+        "window": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "width": { "type": "integer", "minimum": 320 },
+            "height": { "type": "integer", "minimum": 240 }
+          }
+        },
+        "csp": { "type": "string" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "required": ["read_only_rootfs", "drop_all_caps", "no_new_privileges", "egress_mode"],
+      "properties": {
+        "read_only_rootfs": { "type": "boolean" },
+        "drop_all_caps": { "type": "boolean" },
+        "no_new_privileges": { "type": "boolean" },
+        "allow_x11": { "const": false },
+        "egress_mode": { "enum": ["deny-all", "allowlist", "controlled-http"] },
+        "egress_allowlist": { "type": "array", "items": { "type": "string" } },
+        "block_rfc1918": { "type": "boolean" },
+        "binary_allowlist": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "required": ["ram_mb", "slot_weight", "cpu_cap_pct", "scratch_quota_mb"],
+      "properties": {
+        "ram_mb": { "type": "integer", "minimum": 32, "maximum": 16384 },
+        "slot_weight": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+        "cpu_cap_pct": { "type": "integer", "minimum": 5, "maximum": 100 },
+        "scratch_quota_mb": { "type": "integer", "minimum": 16 },
+        "pids_limit": { "type": "integer", "minimum": 4 }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "required": ["vault_prefix", "sqlite_mode", "input_mode", "export_mode"],
+      "properties": {
+        "vault_prefix": { "type": "string", "pattern": "^[a-z0-9/_-]+$" },
+        "sqlite_mode": { "enum": ["none", "private-wal", "broker-wal"] },
+        "input_mode": { "enum": ["none", "staged-copy", "capability-ro"] },
+        "export_mode": { "enum": ["none", "permission-gate"] }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "required": ["namespace", "tools"],
+      "properties": {
+        "namespace": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "risk_level", "requires_confirmation"],
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "risk_level": { "enum": ["read", "write", "network", "privileged"] },
+              "requires_confirmation": { "type": "boolean" },
+              "required_args": { "type": "array", "items": { "type": "string" } },
+              "allowed_args": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "boolean" },
+        "feature_flags": { "type": "array", "items": { "type": "string" } },
+        "offline_grace_days": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "algorithm": { "const": "ed25519" },
+        "key_id": { "type": "string" },
+        "bundle_digest_sha256": { "type": "string" },
+        "value_b64": { "type": "string" }
+      }
+    }
+  }
+}

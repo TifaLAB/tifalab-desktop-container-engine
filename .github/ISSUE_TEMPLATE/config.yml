@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/TifaLAB/tifalab-desktop-container-engine/security/advisories/new
+    about: Please report security flaws, sandbox escapes, or credential leaks privately (see SECURITY.md).
+  - name: Documentation Index
+    url: https://github.com/TifaLAB/tifalab-desktop-container-engine/blob/main/docs/README.md
+    about: Browse architecture guides, current status, and Docker comparisons before opening an issue.

@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1566" height="950" viewBox="0 0 1566 950" style="background:#ffffff" content="&lt;mxfile host=&quot;tifalab-drawio-mcps-lib&quot; modified=&quot;2026-12-30T08:21:00.000Z&quot; agent=&quot;TifaLAB Draw.io MCP&quot; version=&quot;1.0.0&quot; type=&quot;device&quot; compressed=&quot;false&quot;&gt;
+  &lt;diagram id=&quot;pg_d2a3266f&quot; name=&quot;Architecture&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1559&quot; pageHeight=&quot;970&quot; background=&quot;#ffffff&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;n3&quot; value=&quot;&amp;lt;b&amp;gt;TifaLAB Container Engine — Namespace (Group) Isolation Architecture&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:11px;font-weight:400;color:#64748b&#x27;&amp;gt;Multi-Container Shared Volumes Inside tifalab-eco Strictly Isolated From Notepad++, Claude Code, and Untrusted VMs&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#e2e8f0;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=16;strokeWidth=1.25;shadow=1;align=left;spacingLeft=20;accentBar=#2563eb;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;80.0&quot; y=&quot;20.0&quot; width=&quot;1399.9&quot; height=&quot;58.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n4&quot; value=&quot;Namespace: tifalab-eco  (First-Party Signed Group — Intra-NS Sharing Allowed)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=32;rounded=1;arcSize=8;collapsible=0;fontStyle=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;align=left;spacingLeft=16;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;80.0&quot; y=&quot;104.0&quot; width=&quot;1399.9&quot; height=&quot;182.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_tfl_app1&quot; value=&quot;&amp;lt;b&amp;gt;TifaLAB App A (PDF/Media)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Signed .tflc multi-container app&amp;lt;/span&amp;gt;&quot; style=&quot;shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;54.0&quot; y=&quot;71.0&quot; width=&quot;254.2&quot; height=&quot;68.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_tfl_app2&quot; value=&quot;&amp;lt;b&amp;gt;TifaLAB App B (Analyzer)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Signed .tflc multi-container app&amp;lt;/span&amp;gt;&quot; style=&quot;shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;390.2&quot; y=&quot;71.0&quot; width=&quot;254.2&quot; height=&quot;68.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_tfl_shared&quot; value=&quot;&amp;lt;b&amp;gt;Shared Volumes (tifalab-eco)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;common-ro | eco-input | eco-output&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f0fdfa;strokeColor=#0d9488;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;726.4&quot; y=&quot;64.0&quot; width=&quot;262.5&quot; height=&quot;82.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_tfl_vault&quot; value=&quot;&amp;lt;b&amp;gt;tifalab-eco Vault &amp;amp; DB&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Dedicated Vault + WAL + MCP (ns=tifalab-eco)&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f0fdfa;strokeColor=#0d9488;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;1070.9&quot; y=&quot;64.0&quot; width=&quot;275.0&quot; height=&quot;82.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n9&quot; value=&quot;Isolated External Namespaces: external-tools  &amp;amp;  ai-agents  (Zero Cross-Access)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=32;rounded=1;arcSize=8;collapsible=0;fontStyle=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;align=left;spacingLeft=16;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;80.0&quot; y=&quot;370.0&quot; width=&quot;1399.9&quot; height=&quot;184.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_ext_npp&quot; value=&quot;&amp;lt;b&amp;gt;Notepad++ 8.9.9.1&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Low-IL, deny-all egress, private overlay&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n9&quot;&gt;
+          &lt;mxGeometry x=&quot;42.0&quot; y=&quot;66.3&quot; width=&quot;275.0&quot; height=&quot;79.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_ext_store&quot; value=&quot;&amp;lt;b&amp;gt;external-tools Overlay &amp;amp; Inbox&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Zero access to tifalab-eco volumes&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f0fdfa;strokeColor=#0d9488;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n9&quot;&gt;
+          &lt;mxGeometry x=&quot;399.0&quot; y=&quot;65.0&quot; width=&quot;263.7&quot; height=&quot;82.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_ai_claude&quot; value=&quot;&amp;lt;b&amp;gt;Claude Code CLI 2.1.358&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Low-IL, 443 only, RFC1918/LAN blocked&amp;lt;/span&amp;gt;&quot; style=&quot;ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n9&quot;&gt;
+          &lt;mxGeometry x=&quot;744.7&quot; y=&quot;64.0&quot; width=&quot;275.0&quot; height=&quot;84.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_ai_store&quot; value=&quot;&amp;lt;b&amp;gt;ai-agents Overlay &amp;amp; Workspace&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Blocked from TifaLAB &amp;amp; Notepad++&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f0fdfa;strokeColor=#0d9488;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n9&quot;&gt;
+          &lt;mxGeometry x=&quot;1101.7&quot; y=&quot;65.0&quot; width=&quot;256.2&quot; height=&quot;82.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n14&quot; value=&quot;Cross-Namespace Boundary &amp;amp; Trusted Host Control Plane&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=32;rounded=1;arcSize=8;collapsible=0;fontStyle=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;align=left;spacingLeft=16;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;80.0&quot; y=&quot;638.0&quot; width=&quot;1399.9&quot; height=&quot;184.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ns_untrusted&quot; value=&quot;&amp;lt;b&amp;gt;untrusted-vm (Tier 2 Quarantine)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;Windows Sandbox (.wsb), 0 shared vols&amp;lt;/span&amp;gt;&quot; style=&quot;ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;205.5&quot; y=&quot;64.0&quot; width=&quot;275.0&quot; height=&quot;84.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;cross_bridge&quot; value=&quot;&amp;lt;b&amp;gt;Cross-Namespace Bridge Gate&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;1-way SHA-256 copy + Popup + Dual Audit&amp;lt;/span&amp;gt;&quot; style=&quot;shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;562.5&quot; y=&quot;66.3&quot; width=&quot;275.0&quot; height=&quot;79.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;host_firewall&quot; value=&quot;&amp;lt;b&amp;gt;Engine Policy, OS ACL &amp;amp; Firewall&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px;font-weight:400;color:#64748b&#x27;&amp;gt;NTFS DENY ACLs + Per-App Stub + Token ns&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;919.5&quot; y=&quot;66.3&quot; width=&quot;275.0&quot; height=&quot;79.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e18&quot; value=&quot;RO / RW&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.6;fontColor=#16a34a;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_app1&quot; target=&quot;ns_tfl_shared&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;261.1&quot; y=&quot;148.0&quot;/&gt;
+              &lt;mxPoint x=&quot;937.6&quot; y=&quot;148.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e19&quot; value=&quot;RO / RW&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.6;fontColor=#16a34a;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_app2&quot; target=&quot;ns_tfl_shared&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e20&quot; value=&quot;ns=tifalab-eco&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.6;fontColor=#16a34a;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_shared&quot; target=&quot;ns_tfl_vault&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e21&quot; value=&quot;Overlay Only&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_ext_npp&quot; target=&quot;ns_ext_store&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e22&quot; value=&quot;Workspace Only&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_ai_claude&quot; target=&quot;ns_ai_store&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e23&quot; value=&quot;BLOCKED&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;fontColor=#dc2626;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_shared&quot; target=&quot;ns_ext_store&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;937.6&quot; y=&quot;328.0&quot;/&gt;
+              &lt;mxPoint x=&quot;610.9&quot; y=&quot;328.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e24&quot; value=&quot;BLOCKED&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;fontColor=#dc2626;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_shared&quot; target=&quot;ns_ai_store&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;937.6&quot; y=&quot;309.5&quot;/&gt;
+              &lt;mxPoint x=&quot;1309.8&quot; y=&quot;309.5&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e25&quot; value=&quot;Explicit Copy&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_ext_store&quot; target=&quot;cross_bridge&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;610.9&quot; y=&quot;596.0&quot;/&gt;
+              &lt;mxPoint x=&quot;780.0&quot; y=&quot;596.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e26&quot; value=&quot;Explicit Copy&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_ai_store&quot; target=&quot;cross_bridge&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;1309.8&quot; y=&quot;577.5&quot;/&gt;
+              &lt;mxPoint x=&quot;780.0&quot; y=&quot;577.5&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e27&quot; value=&quot;Approved + SHA-256&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.6;fontColor=#16a34a;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;cross_bridge&quot; target=&quot;ns_tfl_shared&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;780.0&quot; y=&quot;808.0&quot;/&gt;
+              &lt;mxPoint x=&quot;1513.9&quot; y=&quot;808.0&quot;/&gt;
+              &lt;mxPoint x=&quot;1513.9&quot; y=&quot;302.0&quot;/&gt;
+              &lt;mxPoint x=&quot;937.6&quot; y=&quot;302.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e28&quot; value=&quot;443 Only (No 127/LAN)&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=1.6;fontColor=#2563eb;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_ai_claude&quot; target=&quot;host_firewall&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;962.2&quot; y=&quot;614.5&quot;/&gt;
+              &lt;mxPoint x=&quot;1137.0&quot; y=&quot;614.5&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e29&quot; value=&quot;SID ACL Policy&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=1.6;fontColor=#7c3aed;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_tfl_vault&quot; target=&quot;host_firewall&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;1541.9&quot; y=&quot;209.0&quot;/&gt;
+              &lt;mxPoint x=&quot;1541.9&quot; y=&quot;622.0&quot;/&gt;
+              &lt;mxPoint x=&quot;1137.0&quot; y=&quot;622.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e30&quot; value=&quot;0 Shared Mounts&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ns_untrusted&quot; target=&quot;host_firewall&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;Array as=&quot;points&quot;&gt;
+              &lt;mxPoint x=&quot;423.0&quot; y=&quot;806.0&quot;/&gt;
+              &lt;mxPoint x=&quot;1137.0&quot; y=&quot;806.0&quot;/&gt;
+            &lt;/Array&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n31&quot; value=&quot;&quot; style=&quot;rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#e2e8f0;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.25;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;80.0&quot; y=&quot;850.0&quot; width=&quot;1399.9&quot; height=&quot;40.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n32&quot; value=&quot;&amp;lt;b&amp;gt;FLOW LEGEND&amp;lt;/b&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#64748b;fontFamily=Segoe UI;fontSize=10;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;16.0&quot; y=&quot;8.0&quot; width=&quot;110.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n33&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;132.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n34&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;166.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e35&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=1.6;fontColor=#16a34a;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;n31&quot; source=&quot;n33&quot; target=&quot;n34&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n36&quot; value=&quot;Allowed / Intra-Namespace&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=10.5;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;174.0&quot; y=&quot;8.0&quot; width=&quot;174.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n37&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;352.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n38&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;386.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e39&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.6;fontColor=#d97706;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;n31&quot; source=&quot;n37&quot; target=&quot;n38&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n40&quot; value=&quot;Explicit Gate / Scoped Mount&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=10.5;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;394.0&quot; y=&quot;8.0&quot; width=&quot;174.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n41&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;572.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n42&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;606.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e43&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;fontColor=#dc2626;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;dashPattern=6 4;&quot; edge=&quot;1&quot; parent=&quot;n31&quot; source=&quot;n41&quot; target=&quot;n42&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n44&quot; value=&quot;Blocked / Zero Cross-Access&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=10.5;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;614.0&quot; y=&quot;8.0&quot; width=&quot;174.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n45&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;792.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n46&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;826.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e47&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=1.6;fontColor=#2563eb;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;n31&quot; source=&quot;n45&quot; target=&quot;n46&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n48&quot; value=&quot;Network / HTTPS / API&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=10.5;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;834.0&quot; y=&quot;8.0&quot; width=&quot;174.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n49&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;1012.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n50&quot; value=&quot;&quot; style=&quot;ellipse;fillColor=none;strokeColor=none;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;1046.0&quot; y=&quot;19.0&quot; width=&quot;2.0&quot; height=&quot;2.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e51&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=1.6;fontColor=#7c3aed;fontFamily=Segoe UI;fontSize=10.5;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;n31&quot; source=&quot;n49&quot; target=&quot;n50&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n52&quot; value=&quot;OS Policy / ACL / Control&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=10.5;strokeWidth=1.25;&quot; vertex=&quot;1&quot; parent=&quot;n31&quot;&gt;
+          &lt;mxGeometry x=&quot;1054.0&quot; y=&quot;8.0&quot; width=&quot;174.0&quot; height=&quot;24.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+<defs><filter id="card-shadow" x="-6%" y="-10%" width="112%" height="128%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.065"/></filter><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill="context-stroke"/></marker><marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9.5 5 L 0 9 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.2"/></marker></defs>
+<rect x="0" y="0" width="1566" height="950" fill="#ffffff"/>
+<rect x="40.0" y="124.0" width="1399.9" height="182.0" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.25"/>
+<path d="M 41.0 156.0 L 1438.9 156.0" stroke="#16a34a" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="56.0" cy="140.0" r="4.5" fill="#16a34a"/>
+<text x="68.0" y="142.6" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Namespace: tifalab-eco  (First-Party Signed Group — Intra-NS Sharing Allowed)</text>
+<rect x="40.0" y="390.0" width="1399.9" height="184.0" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.25"/>
+<path d="M 41.0 422.0 L 1438.9 422.0" stroke="#d97706" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="56.0" cy="406.0" r="4.5" fill="#d97706"/>
+<text x="68.0" y="408.6" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Isolated External Namespaces: external-tools  &amp;  ai-agents  (Zero Cross-Access)</text>
+<rect x="40.0" y="658.0" width="1399.9" height="184.0" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.25"/>
+<path d="M 41.0 690.0 L 1438.9 690.0" stroke="#7c3aed" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="56.0" cy="674.0" r="4.5" fill="#7c3aed"/>
+<text x="68.0" y="676.6" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Cross-Namespace Boundary &amp; Trusted Host Control Plane</text>
+<rect x="40.0" y="40.0" width="1399.9" height="58.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25" filter="url(#card-shadow)"/>
+<rect x="40.0" y="40.0" width="5" height="58.0" rx="2" fill="#2563eb"/>
+<text x="60.0" y="65.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:16.0px;font-weight:700;fill:#0f172a">TifaLAB Container Engine — Namespace (Group) Isolation Architecture</text>
+<text x="60.0" y="82.0" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:11.0px;font-weight:400;fill:#64748b">Multi-Container Shared Volumes Inside tifalab-eco Strictly Isolated From Notepad++, Claude Code, and Untrusted VMs</text>
+<rect x="94.0" y="195.0" width="254.2" height="68.0" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.25" filter="url(#card-shadow)"/>
+<line x1="106.0" y1="196.0" x2="106.0" y2="262.0" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55"/>
+<line x1="336.2" y1="196.0" x2="336.2" y2="262.0" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55"/>
+<text x="221.1" y="224.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">TifaLAB App A (PDF/Media)</text>
+<text x="221.1" y="239.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Signed .tflc multi-container app</text>
+<rect x="430.2" y="195.0" width="254.2" height="68.0" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.25" filter="url(#card-shadow)"/>
+<line x1="442.2" y1="196.0" x2="442.2" y2="262.0" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55"/>
+<line x1="672.4" y1="196.0" x2="672.4" y2="262.0" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55"/>
+<text x="557.3" y="224.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">TifaLAB App B (Analyzer)</text>
+<text x="557.3" y="239.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Signed .tflc multi-container app</text>
+<path d="M 766.4 197.0 v 64.0 a 131.2 9.0 0 0 0 262.5 0 v -64.0 z" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25" filter="url(#card-shadow)"/>
+<ellipse cx="897.6" cy="197.0" rx="131.2" ry="9.0" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25"/>
+<ellipse cx="897.6" cy="197.0" rx="130.2" ry="8.0" fill="#ffffff" fill-opacity="0.38" stroke="none"/>
+<text x="897.6" y="230.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Shared Volumes (tifalab-eco)</text>
+<text x="897.6" y="245.1" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">common-ro | eco-input | eco-output</text>
+<path d="M 1110.9 197.0 v 64.0 a 137.5 9.0 0 0 0 275.0 0 v -64.0 z" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25" filter="url(#card-shadow)"/>
+<ellipse cx="1248.4" cy="197.0" rx="137.5" ry="9.0" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25"/>
+<ellipse cx="1248.4" cy="197.0" rx="136.5" ry="8.0" fill="#ffffff" fill-opacity="0.38" stroke="none"/>
+<text x="1248.4" y="230.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">tifalab-eco Vault &amp; DB</text>
+<text x="1248.4" y="245.1" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Dedicated Vault + WAL + MCP (ns=tifalab-eco)</text>
+<rect x="82.0" y="456.3" width="275.0" height="79.3" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.25" filter="url(#card-shadow)"/>
+<text x="219.5" y="491.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Notepad++ 8.9.9.1</text>
+<text x="219.5" y="506.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Low-IL, deny-all egress, private overlay</text>
+<path d="M 439.0 464.0 v 64.0 a 131.8 9.0 0 0 0 263.7 0 v -64.0 z" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25" filter="url(#card-shadow)"/>
+<ellipse cx="570.9" cy="464.0" rx="131.8" ry="9.0" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25"/>
+<ellipse cx="570.9" cy="464.0" rx="130.8" ry="8.0" fill="#ffffff" fill-opacity="0.38" stroke="none"/>
+<text x="570.9" y="497.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">external-tools Overlay &amp; Inbox</text>
+<text x="570.9" y="512.1" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Zero access to tifalab-eco volumes</text>
+<path d="M 845.2 521.2 C 801.2 521.2 793.0 501.0 823.2 491.8 C 820.5 475.0 861.7 465.8 897.5 471.6 C 922.2 459.0 980.0 461.6 991.0 475.8 C 1035.0 475.8 1051.5 491.0 1029.5 502.7 C 1046.0 514.5 1018.5 524.6 982.7 522.9 L 845.2 521.2 Z" fill="#fef2f2" stroke="#dc2626" stroke-width="1.25"/>
+<text x="922.2" y="493.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Claude Code CLI 2.1.358</text>
+<text x="922.2" y="508.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Low-IL, 443 only, RFC1918/LAN blocked</text>
+<path d="M 1141.7 464.0 v 64.0 a 128.1 9.0 0 0 0 256.2 0 v -64.0 z" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25" filter="url(#card-shadow)"/>
+<ellipse cx="1269.8" cy="464.0" rx="128.1" ry="9.0" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.25"/>
+<ellipse cx="1269.8" cy="464.0" rx="127.1" ry="8.0" fill="#ffffff" fill-opacity="0.38" stroke="none"/>
+<text x="1269.8" y="497.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">ai-agents Overlay &amp; Workspace</text>
+<text x="1269.8" y="512.1" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Blocked from TifaLAB &amp; Notepad++</text>
+<path d="M 306.0 789.2 C 262.0 789.2 253.8 769.0 284.0 759.8 C 281.2 743.0 322.5 733.8 358.2 739.6 C 383.0 727.0 440.8 729.6 451.8 743.8 C 495.8 743.8 512.2 759.0 490.2 770.7 C 506.8 782.5 479.2 792.6 443.5 790.9 L 306.0 789.2 Z" fill="#fef2f2" stroke="#dc2626" stroke-width="1.25"/>
+<text x="383.0" y="761.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">untrusted-vm (Tier 2 Quarantine)</text>
+<text x="383.0" y="776.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">Windows Sandbox (.wsb), 0 shared vols</text>
+<polygon points="620.5,724.3 859.5,724.3 877.5,763.9 859.5,803.6 620.5,803.6 602.5,763.9" fill="#fffbeb" stroke="#d97706" stroke-width="1.25" filter="url(#card-shadow)"/>
+<text x="740.0" y="759.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Cross-Namespace Bridge Gate</text>
+<text x="740.0" y="774.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">1-way SHA-256 copy + Popup + Dual Audit</text>
+<rect x="959.5" y="724.3" width="275.0" height="79.3" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.25" filter="url(#card-shadow)"/>
+<text x="1097.0" y="759.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:12.0px;font-weight:700;fill:#0f172a">Engine Policy, OS ACL &amp; Firewall</text>
+<text x="1097.0" y="774.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#64748b">NTFS DENY ACLs + Per-App Stub + Token ns</text>
+<rect x="40.0" y="870.0" width="1399.9" height="40.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25" filter="url(#card-shadow)"/>
+<text x="68.0" y="892.2" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.0px;font-weight:700;fill:#64748b">FLOW LEGEND</text>
+<ellipse cx="173.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<ellipse cx="207.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<text x="226.0" y="892.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#0f172a">Allowed / Intra-Namespace</text>
+<ellipse cx="393.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<ellipse cx="427.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<text x="446.0" y="892.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#0f172a">Explicit Gate / Scoped Mount</text>
+<ellipse cx="613.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<ellipse cx="647.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<text x="666.0" y="892.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#0f172a">Blocked / Zero Cross-Access</text>
+<ellipse cx="833.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<ellipse cx="867.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<text x="886.0" y="892.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#0f172a">Network / HTTPS / API</text>
+<ellipse cx="1053.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<ellipse cx="1087.0" cy="890.0" rx="1.0" ry="1.0" fill="transparent" stroke="transparent" stroke-width="1.25"/>
+<text x="1106.0" y="892.3" text-anchor="start" style="font-family:Segoe UI,sans-serif;font-size:10.5px;font-weight:400;fill:#0f172a">OS Policy / ACL / Control</text>
+<path d="M 221.1 195.0 L 221.1 177.0 Q 221.1 168.0 230.1 168.0 L 888.6 168.0 Q 897.6 168.0 897.6 177.0 L 897.6 188.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 684.4 229.0 L 766.4 229.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 1028.9 229.0 L 1110.9 229.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 357.0 495.9 L 439.0 496.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 1059.7 496.0 L 1141.7 496.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 897.6 270.0 L 897.6 339.0 Q 897.6 348.0 888.6 348.0 L 579.9 348.0 Q 570.9 348.0 570.9 357.0 L 570.9 455.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+<path d="M 897.6 270.0 L 897.6 320.5 Q 897.6 329.5 906.6 329.5 L 1260.8 329.5 Q 1269.8 329.5 1269.8 338.5 L 1269.8 455.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+<path d="M 570.9 537.0 L 570.9 607.0 Q 570.9 616.0 579.9 616.0 L 731.0 616.0 Q 740.0 616.0 740.0 625.0 L 740.0 724.3" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 1269.8 537.0 L 1269.8 588.5 Q 1269.8 597.5 1260.8 597.5 L 749.0 597.5 Q 740.0 597.5 740.0 606.5 L 740.0 724.3" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 740.0 803.6 L 740.0 819.0 Q 740.0 828.0 749.0 828.0 L 1464.9 828.0 Q 1473.9 828.0 1473.9 819.0 L 1473.9 331.0 Q 1473.9 322.0 1464.9 322.0 L 906.6 322.0 Q 897.6 322.0 897.6 313.0 L 897.6 270.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 922.2 538.0 L 922.2 625.5 Q 922.2 634.5 931.2 634.5 L 1088.0 634.5 Q 1097.0 634.5 1097.0 643.5 L 1097.0 724.3" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 1385.9 229.0 L 1492.9 229.0 Q 1501.9 229.0 1501.9 238.0 L 1501.9 633.0 Q 1501.9 642.0 1492.9 642.0 L 1106.0 642.0 Q 1097.0 642.0 1097.0 651.0 L 1097.0 724.3" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 383.0 806.0 L 383.0 817.0 Q 383.0 826.0 392.0 826.0 L 1088.0 826.0 Q 1097.0 826.0 1097.0 817.0 L 1097.0 803.6" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 174.0 890.0 L 206.0 890.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 394.0 890.0 L 426.0 890.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 614.0 890.0 L 646.0 890.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+<path d="M 834.0 890.0 L 866.0 890.0" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 1054.0 890.0 L 1086.0 890.0" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="530.8" y="159.0" width="57.2" height="18" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="559.4" y="171.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#16a34a">RO / RW</text>
+<rect x="696.8" y="220.0" width="57.2" height="18" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="725.4" y="232.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#16a34a">RO / RW</text>
+<rect x="1020.7" y="220.0" width="98.3" height="18" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1069.9" y="232.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#16a34a">ns=tifalab-eco</text>
+<rect x="354.7" y="487.0" width="86.6" height="18" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="398.0" y="499.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#d97706">Overlay Only</text>
+<rect x="1051.5" y="487.0" width="98.3" height="18" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1100.7" y="499.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#d97706">Workspace Only</text>
+<rect x="705.7" y="339.0" width="57.2" height="18" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="734.2" y="351.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#dc2626">BLOCKED</text>
+<rect x="1055.1" y="320.5" width="57.2" height="18" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1083.7" y="332.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#dc2626">BLOCKED</text>
+<rect x="609.2" y="607.0" width="92.4" height="18" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="655.5" y="619.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#d97706">Explicit Copy</text>
+<rect x="958.7" y="588.5" width="92.4" height="18" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1004.9" y="600.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#d97706">Explicit Copy</text>
+<rect x="1046.0" y="819.0" width="121.8" height="18" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1107.0" y="831.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#16a34a">Approved + SHA-256</text>
+<rect x="939.9" y="625.5" width="139.5" height="18" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1009.6" y="637.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#2563eb">443 Only (No 127/LAN)</text>
+<rect x="1250.3" y="633.0" width="98.3" height="18" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="1299.5" y="645.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#7c3aed">SID ACL Policy</text>
+<rect x="687.9" y="817.0" width="104.2" height="18" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="0.9" stroke-opacity="0.55"/>
+<text x="740.0" y="829.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:9.8px;font-weight:600;fill:#d97706">0 Shared Mounts</text>
+</svg>

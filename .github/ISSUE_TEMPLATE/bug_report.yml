@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible bug (use synthetic canary files only; do not report security vulnerabilities here).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal secrets, private keys, or live malware. Report security vulnerabilities privately via **SECURITY.md** / GitHub Private Vulnerability Reporting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Concise description of the unexpected behavior and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Engine version / commit
+      placeholder: "v1.0.7 (v_1.0_007) or commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS build, architecture, RAM, Python version, virtualization state (WSL 2 / Hyper-V / KVM), and active tier/backend.
+      placeholder: |
+        OS: Windows 11 Pro 23H2 (x64)
+        RAM: 8 GB
+        Python: 3.12
+        Virtualization: WSL 2 off, Hyper-V off
+        Tier / Backend: tier1a-win-box / native-shim
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal reproducible steps using synthetic files only.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output or logs
+      description: Remove local usernames, tokens, and private paths before pasting.
+      render: text

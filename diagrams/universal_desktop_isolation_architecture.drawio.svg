@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1014" height="1116" viewBox="0 0 1014 1116" style="background:#ffffff" content="&lt;mxfile host=&quot;tifalab-drawio-mcps-lib&quot; modified=&quot;2026-12-29T15:39:02.000Z&quot; agent=&quot;TifaLAB Draw.io MCP&quot; version=&quot;1.0.0&quot; type=&quot;device&quot; compressed=&quot;false&quot;&gt;
+  &lt;diagram id=&quot;pg_4c82c076&quot; name=&quot;Architecture&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1072&quot; pageHeight=&quot;1144&quot; background=&quot;#ffffff&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;n3&quot; value=&quot;&amp;lt;b&amp;gt;TifaLAB Universal Desktop Container â€” Layered Isolation Architecture&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:11px;font-weight:400&#x27;&amp;gt;Zero-Trust Isolation for Any Vendor Installer, Admin/Program Files Virtualization, GUI Protection &amp;amp; Smart Hardware Approval Popup&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#94a3b8;fontColor=#f8fafc;fontFamily=Segoe UI;fontSize=15;strokeWidth=1.5;align=left;spacingLeft=14;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;20.0&quot; width=&quot;942.0&quot; height=&quot;52.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n4&quot; value=&quot;1. Untrusted Input &amp;amp; Risk Triage&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;collapsible=0;fontStyle=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12.5;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;96.0&quot; width=&quot;942.0&quot; height=&quot;137.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;vendor_app&quot; value=&quot;&amp;lt;b&amp;gt;Third-Party Desktop App / Installer&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;EXE / MSI / Electron / Qt / Java / .NET (any vendor)&amp;lt;/span&amp;gt;&quot; style=&quot;ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;184.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;pre_scanner&quot; value=&quot;&amp;lt;b&amp;gt;Pre-Flight Risk &amp;amp; Compat Router&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Detects UAC manifest, .sys drivers, services, DRM, VT-x &amp;amp; RAM&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n4&quot;&gt;
+          &lt;mxGeometry x=&quot;488.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n7&quot; value=&quot;2. Risk-Graded Isolation Execution Planes&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;collapsible=0;fontStyle=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12.5;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;277.3&quot; width=&quot;942.0&quot; height=&quot;155.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;tier1_box&quot; value=&quot;&amp;lt;b&amp;gt;Tier 1: Win Virtualized Bubble&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;AppContainer/Low-IL + JobObject + Stub EXE + Fake-Admin VFS/Reg Shim (0 VM RAM)&amp;lt;/span&amp;gt;&quot; style=&quot;shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n7&quot;&gt;
+          &lt;mxGeometry x=&quot;32.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;93.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;cow_overlay&quot; value=&quot;&amp;lt;b&amp;gt;CoW Filesystem &amp;amp; Registry Overlay&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Isolated Program Files, ProgramData, AppData, HKLM &amp;amp; HKCU Delta Hives&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n7&quot;&gt;
+          &lt;mxGeometry x=&quot;336.0&quot; y=&quot;48.9&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;tier2_vm&quot; value=&quot;&amp;lt;b&amp;gt;Tier 2: Disposable MicroVM / Sandbox&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Windows Sandbox / Hyper-V / QEMU-WHPX (requires BIOS VT-x ON)&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n7&quot;&gt;
+          &lt;mxGeometry x=&quot;640.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;93.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n11&quot; value=&quot;3. GUI &amp;amp; Hardware Mediation Boundary (Zero Direct Host Trust)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;collapsible=0;fontStyle=1;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12.5;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;476.3&quot; width=&quot;942.0&quot; height=&quot;172.8&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;gui_gate&quot; value=&quot;&amp;lt;b&amp;gt;GUI Isolation &amp;amp; Seamless Window Relay&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;CreateDesktopW / UIPI / Anti-Screen-Grab / Framed Badge / Clipboard Gate&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n11&quot;&gt;
+          &lt;mxGeometry x=&quot;184.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;110.8&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;hw_broker&quot; value=&quot;&amp;lt;b&amp;gt;Smart Hardware &amp;amp; Capability Broker&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Named-Pipe IPC: intercepts CPU/GPU/MAC/Disk/USB/Mic/Cam/MachineGuid&amp;lt;/span&amp;gt;&quot; style=&quot;shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fef3c7;strokeColor=#b45309;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n11&quot;&gt;
+          &lt;mxGeometry x=&quot;488.0&quot; y=&quot;57.8&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n14&quot; value=&quot;4. Trusted Host Control Plane (tifalab-container-engine)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;collapsible=0;fontStyle=1;fillColor=#ffffff;strokeColor=#1e40af;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12.5;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;693.1&quot; width=&quot;942.0&quot; height=&quot;155.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;host_popup&quot; value=&quot;&amp;lt;b&amp;gt;Interactive Host Approval Popup&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Host-drawn coalesced card: Allow Virtual | Real Once | Remember | Deny | Kill&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;32.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;93.0&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;policy_store&quot; value=&quot;&amp;lt;b&amp;gt;Container Policy &amp;amp; Fake HW Profile&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Signed policy.json + seeded virtual_hw_profile.json (consistent HWID)&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;336.0&quot; y=&quot;48.9&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;audit_vault&quot; value=&quot;&amp;lt;b&amp;gt;Audit Log &amp;amp; Clean Snapshot Store&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;cas-vault-v1 + S0-S9 Telemetry + MCP Audit JSONL + Snapshot Wipe&amp;lt;/span&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n14&quot;&gt;
+          &lt;mxGeometry x=&quot;640.0&quot; y=&quot;48.9&quot; width=&quot;270.0&quot; height=&quot;75.3&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;n18&quot; value=&quot;5. Host Operating System &amp;amp; Real Hardware&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;collapsible=0;fontStyle=1;fillColor=#ccfbf1;strokeColor=#0f766e;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12.5;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;50.0&quot; y=&quot;892.1&quot; width=&quot;942.0&quot; height=&quot;172.8&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;host_os&quot; value=&quot;&amp;lt;b&amp;gt;Protected Host OS (Windows / macOS / Linux)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;span style=&#x27;font-size:10.5px&#x27;&amp;gt;Real Program Files, Host Registry, SSH/Browser Secrets, Desktop Pixels &amp;amp; Hardware Stay Protected&amp;lt;/span&amp;gt;&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontFamily=Segoe UI;fontSize=12;strokeWidth=1.5;&quot; vertex=&quot;1&quot; parent=&quot;n18&quot;&gt;
+          &lt;mxGeometry x=&quot;336.0&quot; y=&quot;40.0&quot; width=&quot;270.0&quot; height=&quot;110.8&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e20&quot; value=&quot;Install / Run&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;vendor_app&quot; target=&quot;pre_scanner&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e21&quot; value=&quot;Portable / Standard / MSI&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pre_scanner&quot; target=&quot;tier1_box&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e22&quot; value=&quot;Untrusted / .sys Driver / Service&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pre_scanner&quot; target=&quot;tier2_vm&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e23&quot; value=&quot;VFS + HKLM/HKCU Redirect&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tier1_box&quot; target=&quot;cow_overlay&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e24&quot; value=&quot;HW / Device / Cap Requests&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tier1_box&quot; target=&quot;hw_broker&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e25&quot; value=&quot;Virtual HW / Passthrough Req&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tier2_vm&quot; target=&quot;hw_broker&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e26&quot; value=&quot;Isolated Desktop / UIPI&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tier1_box&quot; target=&quot;gui_gate&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e27&quot; value=&quot;RDP RAIL / Pixel Stream&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tier2_vm&quot; target=&quot;gui_gate&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e28&quot; value=&quot;Coalesced IPC Prompt&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;hw_broker&quot; target=&quot;host_popup&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e29&quot; value=&quot;Allow Virtual / Real / Deny / Kill&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;host_popup&quot; target=&quot;policy_store&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e30&quot; value=&quot;Deterministic Fake HWID&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;policy_store&quot; target=&quot;hw_broker&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e31&quot; value=&quot;Opt-In Clipboard &amp;amp; File Cap&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;gui_gate&quot; target=&quot;host_os&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e32&quot; value=&quot;Approved Real Handle Only&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;hw_broker&quot; target=&quot;host_os&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e33&quot; value=&quot;1-Click Rollback / Wipe&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontColor=#1e293b;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;startArrow=none;startFill=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;cow_overlay&quot; target=&quot;audit_vault&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke"/></marker><marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff" stroke="context-stroke" stroke-width="1.2"/></marker></defs>
+<rect x="0" y="0" width="1014" height="1116" fill="#ffffff"/>
+<rect x="36.0" y="112.0" width="942.0" height="137.3" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M 36.0 140.0 L 978.0 140.0" stroke="#2563eb" stroke-width="1"/>
+<text x="507.0" y="130.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.5px;font-weight:700;fill:#0f172a">1. Untrusted Input &amp; Risk Triage</text>
+<rect x="36.0" y="293.3" width="942.0" height="155.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M 36.0 321.3 L 978.0 321.3" stroke="#15803d" stroke-width="1"/>
+<text x="507.0" y="311.3" text-anchor="middle" style="font-family:Segoe UI;font-size:12.5px;font-weight:700;fill:#0f172a">2. Risk-Graded Isolation Execution Planes</text>
+<rect x="36.0" y="492.3" width="942.0" height="172.8" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M 36.0 520.3 L 978.0 520.3" stroke="#6d28d9" stroke-width="1"/>
+<text x="507.0" y="510.3" text-anchor="middle" style="font-family:Segoe UI;font-size:12.5px;font-weight:700;fill:#0f172a">3. GUI &amp; Hardware Mediation Boundary (Zero Direct Host Trust)</text>
+<rect x="36.0" y="709.1" width="942.0" height="155.0" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+<path d="M 36.0 737.1 L 978.0 737.1" stroke="#1e40af" stroke-width="1"/>
+<text x="507.0" y="727.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.5px;font-weight:700;fill:#0f172a">4. Trusted Host Control Plane (tifalab-container-engine)</text>
+<rect x="36.0" y="908.1" width="942.0" height="172.8" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M 36.0 936.1 L 978.0 936.1" stroke="#0f766e" stroke-width="1"/>
+<text x="507.0" y="926.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.5px;font-weight:700;fill:#0f172a">5. Host Operating System &amp; Real Hardware</text>
+<rect x="36.0" y="36.0" width="942.0" height="52.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44.0" y="58.2" text-anchor="start" style="font-family:Segoe UI;font-size:15.0px;fill:#f8fafc">TifaLAB Universal Desktop Container â€” Layered Isolation Architecture</text>
+<text x="44.0" y="76.2" text-anchor="start" style="font-family:Segoe UI;font-size:15.0px;fill:#f8fafc">Zero-Trust Isolation for Any Vendor Installer, Admin/Program Files Virtualization, GUI Protection &amp; Smart Hardware Approval Popup</text>
+<ellipse cx="355.0" cy="189.7" rx="135.0" ry="37.6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="355.0" y="186.7" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Third-Party Desktop App / Installer</text>
+<text x="355.0" y="201.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">EXE / MSI / Electron / Qt / Java / .NET (any vendor)</text>
+<rect x="524.0" y="152.0" width="270.0" height="75.3" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+<text x="659.0" y="186.7" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Pre-Flight Risk &amp; Compat Router</text>
+<text x="659.0" y="201.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Detects UAC manifest, .sys drivers, services, DRM, VT-x &amp; RAM</text>
+<rect x="68.0" y="333.3" width="270.0" height="93.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="203.0" y="376.8" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Tier 1: Win Virtualized Bubble</text>
+<text x="203.0" y="391.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">AppContainer/Low-IL + JobObject + Stub EXE + Fake-Admin VFS/Reg Shim (0 VM RAM)</text>
+<path d="M 372.0 353.2 v 53.3 a 135.0 11.0 0 0 0 270.0 0 v -53.3 z" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<ellipse cx="507.0" cy="353.2" rx="135.0" ry="11.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="507.0" y="376.8" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">CoW Filesystem &amp; Registry Overlay</text>
+<text x="507.0" y="391.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Isolated Program Files, ProgramData, AppData, HKLM &amp; HKCU Delta Hives</text>
+<rect x="676.0" y="333.3" width="270.0" height="93.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="811.0" y="376.8" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Tier 2: Disposable MicroVM / Sandbox</text>
+<text x="811.0" y="391.2" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Windows Sandbox / Hyper-V / QEMU-WHPX (requires BIOS VT-x ON)</text>
+<rect x="220.0" y="532.3" width="270.0" height="110.8" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="355.0" y="584.7" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">GUI Isolation &amp; Seamless Window Relay</text>
+<text x="355.0" y="599.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">CreateDesktopW / UIPI / Anti-Screen-Grab / Framed Badge / Clipboard Gate</text>
+<polygon points="542.0,550.1 776.0,550.1 794.0,587.8 776.0,625.4 542.0,625.4 524.0,587.8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="659.0" y="584.8" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Smart Hardware &amp; Capability Broker</text>
+<text x="659.0" y="599.1" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Named-Pipe IPC: intercepts CPU/GPU/MAC/Disk/USB/Mic/Cam/MachineGuid</text>
+<rect x="68.0" y="749.1" width="270.0" height="93.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="203.0" y="792.6" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Interactive Host Approval Popup</text>
+<text x="203.0" y="807.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Host-drawn coalesced card: Allow Virtual | Real Once | Remember | Deny | Kill</text>
+<path d="M 372.0 769.0 v 53.3 a 135.0 11.0 0 0 0 270.0 0 v -53.3 z" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<ellipse cx="507.0" cy="769.0" rx="135.0" ry="11.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="507.0" y="792.6" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Container Policy &amp; Fake HW Profile</text>
+<text x="507.0" y="807.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Signed policy.json + seeded virtual_hw_profile.json (consistent HWID)</text>
+<path d="M 676.0 769.0 v 53.3 a 135.0 11.0 0 0 0 270.0 0 v -53.3 z" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<ellipse cx="811.0" cy="769.0" rx="135.0" ry="11.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="811.0" y="792.6" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Audit Log &amp; Clean Snapshot Store</text>
+<text x="811.0" y="807.0" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">cas-vault-v1 + S0-S9 Telemetry + MCP Audit JSONL + Snapshot Wipe</text>
+<rect x="372.0" y="948.1" width="270.0" height="110.8" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="507.0" y="1000.5" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Protected Host OS (Windows / macOS / Linux)</text>
+<text x="507.0" y="1014.9" text-anchor="middle" style="font-family:Segoe UI;font-size:12.0px;fill:#0f172a">Real Program Files, Host Registry, SSH/Browser Secrets, Desktop Pixels &amp; Hardware Stay Protected</text>
+<path d="M 490.0 189.7 L 524.0 189.7" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="460.8" y="174.7" width="92.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="507.0" y="185.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Install / Run</text>
+<path d="M 659.0 227.3 L 659.0 280.3 L 203.0 280.3 L 203.0 333.3" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="345.8" y="265.3" width="170.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="431.0" y="276.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Portable / Standard / MSI</text>
+<path d="M 659.0 227.3 L 659.0 280.3 L 811.0 280.3 L 811.0 333.3" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="623.8" y="265.3" width="222.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="735.0" y="276.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Untrusted / .sys Driver / Service</text>
+<path d="M 338.0 379.8 L 372.0 379.8" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="273.0" y="364.8" width="164.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="355.0" y="375.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">VFS + HKLM/HKCU Redirect</text>
+<path d="M 203.0 426.3 L 203.0 488.2 L 659.0 488.2 L 659.0 550.1" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="342.5" y="473.2" width="177.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="431.0" y="484.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">HW / Device / Cap Requests</text>
+<path d="M 811.0 426.3 L 811.0 488.2 L 659.0 488.2 L 659.0 550.1" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="640.0" y="473.2" width="190.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="735.0" y="484.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Virtual HW / Passthrough Req</text>
+<path d="M 203.0 426.3 L 203.0 479.3 L 355.0 479.3 L 355.0 532.3" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="200.2" y="464.3" width="157.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="279.0" y="475.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Isolated Desktop / UIPI</text>
+<path d="M 811.0 426.3 L 811.0 479.3 L 355.0 479.3 L 355.0 532.3" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="504.2" y="464.3" width="157.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="583.0" y="475.3" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">RDP RAIL / Pixel Stream</text>
+<path d="M 659.0 625.4 L 659.0 687.2 L 203.0 687.2 L 203.0 749.1" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="362.0" y="672.2" width="138.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="431.0" y="683.2" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Coalesced IPC Prompt</text>
+<path d="M 338.0 795.6 L 372.0 795.6" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="240.5" y="780.6" width="229.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="355.0" y="791.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Allow Virtual / Real / Deny / Kill</text>
+<path d="M 507.0 758.0 L 507.0 691.7 L 659.0 691.7 L 659.0 625.4" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="504.2" y="676.7" width="157.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="583.0" y="687.7" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Deterministic Fake HWID</text>
+<path d="M 355.0 643.1 L 355.0 795.6 L 507.0 795.6 L 507.0 948.1" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="339.2" y="780.6" width="183.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="431.0" y="791.6" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Opt-In Clipboard &amp; File Cap</text>
+<path d="M 659.0 625.4 L 659.0 786.8 L 507.0 786.8 L 507.0 948.1" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="497.8" y="771.8" width="170.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="583.0" y="782.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">Approved Real Handle Only</text>
+<path d="M 507.0 417.5 L 507.0 587.8 L 811.0 587.8 L 811.0 758.0" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="580.2" y="572.8" width="157.5" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="659.0" y="583.8" text-anchor="middle" style="font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#1e293b">1-Click Rollback / Wipe</text>
+</svg>
