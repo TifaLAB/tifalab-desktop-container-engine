@@ -119,7 +119,7 @@ class TestCrossPlatformAdapters(unittest.TestCase):
         self.assertIn("(deny iokit-open)", sb_deny)
         self.assertIn("(deny ipc-posix-shm)", sb_deny)
         # Ensure deny precedes loopback allow (last-match-wins in SBPL)
-        self.assertLess(sb_deny.index('(deny network-outbound (remote ip "*:*"))'), sb_deny.index('(allow network-outbound (remote ip "127.0.0.1:*"))'))
+        self.assertLess(sb_deny.index('(deny network-outbound (remote ip "*:*"))'), sb_deny.index('(allow network-outbound (remote ip "localhost:*"))'))
 
         m_http = _sample_manifest("controlled-http")
         sb_http = generate_macos_seatbelt_profile(m_http, self.bundle / "rootfs", self.scratch)

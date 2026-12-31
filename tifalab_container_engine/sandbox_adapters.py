@@ -369,17 +369,18 @@ def generate_macos_seatbelt_profile(
     if egress == "deny-all":
         lines.extend([
             ";; Network disabled except local IPC bind for web-brokered loopback UI (last matching rule wins)",
+            ";; Note: SBPL host predicates only accept '*' or 'localhost' (never numeric IPs like 127.0.0.1).",
             '(deny network-outbound (remote ip "*:*"))',
-            '(allow network-bind (local ip "127.0.0.1:*"))',
-            '(allow network-inbound (local ip "127.0.0.1:*"))',
-            '(allow network-outbound (remote ip "127.0.0.1:*"))',
+            '(allow network-bind (local ip "localhost:*"))',
+            '(allow network-inbound (local ip "localhost:*"))',
+            '(allow network-outbound (remote ip "localhost:*"))',
         ])
     else:
         lines.extend([
             ";; Controlled HTTPS egress only (local/LAN blocked by pf anchor)",
-            '(allow network-bind (local ip "127.0.0.1:*"))',
-            '(allow network-inbound (local ip "127.0.0.1:*"))',
-            '(allow network-outbound (remote ip "127.0.0.1:*"))',
+            '(allow network-bind (local ip "localhost:*"))',
+            '(allow network-inbound (local ip "localhost:*"))',
+            '(allow network-outbound (remote ip "localhost:*"))',
             '(allow network-outbound (remote tcp "*:443"))',
             '(allow network-outbound (remote udp "*:53"))',
         ])
