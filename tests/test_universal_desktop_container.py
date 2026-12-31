@@ -50,7 +50,8 @@ class TestUniversalDesktopContainer(unittest.TestCase):
     def test_phase0_preflight_and_risk_scanner_u09(self) -> None:
         caps = probe_host_capabilities(self.tmp.anchor or None)
         self.assertTrue(caps["tier1_available"])
-        self.assertIn("appcontainer-native", caps["available_backends"])
+        expected_backend = "appcontainer-native" if sys.platform == "win32" else "posix-rlimit"
+        self.assertIn(expected_backend, caps["available_backends"])
         self.assertIn("vtx_firmware_enabled", caps["os"])
 
         # Inno installer fixture -> tier1b-install-bubble

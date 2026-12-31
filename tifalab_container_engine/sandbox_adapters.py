@@ -304,13 +304,16 @@ def generate_macos_seatbelt_profile(
     rf = _sbpl_escape(str(Path(rootfs_dir).resolve()))
     sc = _sbpl_escape(str(Path(scratch_dir).resolve()))
     py_prefix = _sbpl_escape(str(Path(sys.prefix).resolve()))
+    py_exec = _sbpl_escape(str(Path(sys.executable).resolve()))
 
     lines: List[str] = [
         "(version 1)",
         ";; TifaLAB Desktop Container Engine - macOS Seatbelt Profile",
         f";; app={_sanitize_token(manifest.get('id', 'app'))} egress={egress}",
         "(deny default)",
+        "(allow file-read-metadata)",
         "(allow process-exec",
+        f'  (literal "{py_exec}")',
         f'  (subpath "{rf}")',
         f'  (subpath "{py_prefix}")',
         '  (subpath "/usr/bin")',
@@ -324,9 +327,19 @@ def generate_macos_seatbelt_profile(
         "(allow mach-lookup",
         '  (global-name "com.apple.system.logger")',
         '  (global-name "com.apple.system.notification_center")',
+        '  (global-name "com.apple.system.opendirectoryd.libinfo")',
         '  (global-name "com.apple.CoreServices.coreservicesd")',
         ")",
+        "(allow file-map-executable",
+        f'  (literal "{py_exec}")',
+        f'  (subpath "{py_prefix}")',
+        '  (subpath "/System/Library")',
+        '  (subpath "/Library/Frameworks")',
+        '  (subpath "/usr/lib")',
+        '  (subpath "/opt/homebrew")',
+        ")",
         "(allow file-read*",
+        f'  (literal "{py_exec}")',
         f'  (subpath "{rf}")',
         f'  (subpath "{sc}")',
         f'  (subpath "{py_prefix}")',
@@ -920,8 +933,19 @@ class LinuxSandboxAdapter(SandboxAdapter):
         backend_label = "linux-posix-rlimit"
         use_preexec: Optional[Callable[[], None]] = _make_posix_preexec(ram_mb, pids_limit)
         if mode in ("auto", "bubblewrap", "bwrap") and bwrap_bin and sys.platform.startswith("linux"):
-            # Only use bwrap automatically when non-loopback networking isn't required or deny-all is clean
-            if mode in ("bubblewrap", "bwrap") or manifest["security"]["egress_mode"] == "deny-all":
+            apparmor_restrict = Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns")
+            aa_blocked = False
+            if apparmor_restrict.is_file():
+                try:
+                    aa_blocked = apparmor_restrict.read_text(encoding="utf-8").strip() == "1"
+                except OSError:
+                    aa_blocked = False
+            # Explicit bubblewrap always runs bwrap; auto mode skips --unshare-net when host loopback port > 0
+            # or when Ubuntu AppArmor blocks unprivileged user namespaces.
+            if mode in ("bubblewrap", "bwrap"):
+                launch_cmd = build_linux_bwrap_command(manifest, rf, sc, cmd, safe_env, allow_wayland=True)
+                backend_label = "linux-bubblewrap"
+            elif manifest["security"]["egress_mode"] == "deny-all" and int(port) == 0 and not aa_blocked:
                 launch_cmd = build_linux_bwrap_command(manifest, rf, sc, cmd, safe_env, allow_wayland=True)
                 backend_label = "linux-bubblewrap"
         elif mode in ("crun", "runc", "oci") and oci_bin and sys.platform.startswith("linux"):
