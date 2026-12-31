@@ -12,6 +12,7 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -88,6 +89,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(400, {"success": False, "error": f"unknown tool: {name}"})
 
 
+class LoopbackHTTPServer(ThreadingHTTPServer):
+    """Avoid reverse-DNS `socket.getfqdn()` stalls inside deny-all sandboxes (e.g. macOS Seatbelt)."""
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = str(host)
+        self.server_port = int(port)
+
+
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer((BIND_HOST, PORT), Handler)
+    srv = LoopbackHTTPServer((BIND_HOST, PORT), Handler)
     srv.serve_forever()

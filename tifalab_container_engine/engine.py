@@ -305,6 +305,8 @@ class TifaLabEngine:
         expected_cv = manifest["gui"].get("ui_contract_version", "1.0")
         healthy, info = wait_for_health_and_contract(rp.url, token, expected_contract=expected_cv, timeout_sec=10.0)
         if not healthy:
+            exit_rc = rp.proc.poll() if rp.proc is not None else None
+            backend = rp.isolation_backend
             err_tail = ""
             stderr_log = self.store.logs_dir / f"{app_id}.stderr.log"
             if stderr_log.is_file():
@@ -317,7 +319,9 @@ class TifaLabEngine:
             if broker_srv is not None:
                 broker_srv.stop()
                 self._hw_brokers.pop(app_id, None)
-            extra = f" | stderr={err_tail}" if err_tail else ""
+            extra = f" | backend={backend} rc={exit_rc}"
+            if err_tail:
+                extra += f" stderr={err_tail}"
             raise RuntimeError(f"App '{app_id}' failed health/contract handshake: {info}{extra}")
 
         assert self.mcp_mesh is not None
