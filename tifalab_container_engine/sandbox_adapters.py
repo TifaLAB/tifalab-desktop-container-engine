@@ -304,6 +304,7 @@ def generate_macos_seatbelt_profile(
     rf = _sbpl_escape(str(Path(rootfs_dir).resolve()))
     sc = _sbpl_escape(str(Path(scratch_dir).resolve()))
     py_prefix = _sbpl_escape(str(Path(sys.prefix).resolve()))
+    py_base_prefix = _sbpl_escape(str(Path(sys.base_prefix).resolve()))
     py_exec = _sbpl_escape(str(Path(sys.executable).resolve()))
 
     lines: List[str] = [
@@ -311,11 +312,15 @@ def generate_macos_seatbelt_profile(
         ";; TifaLAB Desktop Container Engine - macOS Seatbelt Profile",
         f";; app={_sanitize_token(manifest.get('id', 'app'))} egress={egress}",
         "(deny default)",
+        '(import "bsd.sb")',
         "(allow file-read-metadata)",
+        "(allow process-info* (target self))",
+        "(allow ipc-posix-sem)",
         "(allow process-exec",
         f'  (literal "{py_exec}")',
         f'  (subpath "{rf}")',
         f'  (subpath "{py_prefix}")',
+        f'  (subpath "{py_base_prefix}")',
         '  (subpath "/usr/bin")',
         '  (subpath "/usr/local/bin")',
         '  (subpath "/opt/homebrew")',
@@ -333,8 +338,10 @@ def generate_macos_seatbelt_profile(
         "(allow file-map-executable",
         f'  (literal "{py_exec}")',
         f'  (subpath "{py_prefix}")',
+        f'  (subpath "{py_base_prefix}")',
         '  (subpath "/System/Library")',
         '  (subpath "/Library/Frameworks")',
+        '  (subpath "/Library/Developer/CommandLineTools")',
         '  (subpath "/usr/lib")',
         '  (subpath "/opt/homebrew")',
         ")",
@@ -343,8 +350,10 @@ def generate_macos_seatbelt_profile(
         f'  (subpath "{rf}")',
         f'  (subpath "{sc}")',
         f'  (subpath "{py_prefix}")',
+        f'  (subpath "{py_base_prefix}")',
         '  (subpath "/System/Library")',
         '  (subpath "/Library/Frameworks")',
+        '  (subpath "/Library/Developer/CommandLineTools")',
         '  (subpath "/Library/Preferences/Logging")',
         '  (subpath "/usr/lib")',
         '  (subpath "/usr/share")',
